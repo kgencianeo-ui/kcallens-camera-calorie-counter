@@ -2,6 +2,7 @@ const SITE_ORIGIN = "https://kgencianeo-ui.github.io";
 const TURNSTILE_HOSTNAME = "kgencianeo-ui.github.io";
 const GEMINI_MODEL = "gemini-2.5-flash";
 const MAX_IMAGE_BASE64_LENGTH = 2_800_000;
+const USDA_DEMO_KEY = "DEMO_KEY";
 
 function headersFor(origin) {
   const headers = new Headers({
@@ -36,13 +37,13 @@ function normalizeFoodName(value) {
     .trim();
 }
 
-async function lookupNutrition(name, grams, apiKey) {
+async function lookupNutrition(name, grams) {
   const url = new URL("https://api.nal.usda.gov/fdc/v1/foods/search");
   url.search = new URLSearchParams({
     query: name,
     dataType: "Foundation,SR Legacy",
     pageSize: "25",
-    api_key: apiKey,
+    api_key: USDA_DEMO_KEY,
   }).toString();
 
   const response = await fetch(url);
@@ -80,7 +81,7 @@ async function lookupNutrition(name, grams, apiKey) {
 }
 
 async function scan(request, env, origin) {
-  const missing = ["GEMINI_API_KEY", "USDA_API_KEY", "TURNSTILE_SECRET_KEY"].filter((key) => !env[key]);
+  const missing = ["GEMINI_API_KEY", "TURNSTILE_SECRET_KEY"].filter((key) => !env[key]);
   if (missing.length) {
     return jsonResponse({ error: "The scan service is not fully configured." }, 503, origin);
   }
@@ -195,7 +196,7 @@ async function scan(request, env, origin) {
   let nutritionRows;
   try {
     nutritionRows = await Promise.all(identified.map((item) =>
-      lookupNutrition(item.name, item.grams, env.USDA_API_KEY)
+      lookupNutrition(item.name, item.grams)
     ));
   } catch {
     return jsonResponse({ error: "USDA nutrition lookup failed. Please try again." }, 502, origin);
