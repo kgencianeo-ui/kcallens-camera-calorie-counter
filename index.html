@@ -364,6 +364,7 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
     <p id="healthyTip">Build meals around a variety of vegetables, fruits, whole grains, and protein foods when available.</p>
   </div>
   <div class="section-heading meal-heading"><h2>Today’s meals</h2></div>
+  <div id="homeStatus" class="history-status" role="status" aria-live="polite" hidden></div>
   <div class="timeline" id="list" aria-live="polite"></div>
   <div class="finish-card">
     <h3>Finish your day</h3>
@@ -961,7 +962,7 @@ if(profileLoadError)$('calorieRecommendation').textContent=profileLoadError;
 if(!profile)showPage('profile');
 dbReady.then(function(){
   return Promise.all([getMeals(),setActivityDate(dateKey())]).then(function(results){logItems=results[0].filter(function(meal){return meal.date===dateKey()});logItems.sort(function(a,b){return a.sortAt.localeCompare(b.sortAt)});draw();refreshFinishStatus();loadHistory(dateKey())});
-}).catch(function(error){msg.textContent='Local meal history is unavailable: '+error.message;$('finishStatus').textContent='Local photo storage could not be opened.'});
+}).catch(function(error){$('homeStatus').hidden=false;$('homeStatus').textContent='Local meal history is unavailable: '+error.message;$('finishStatus').textContent='Local photo storage could not be opened.'});
 })();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kcalLensTurnstileReady&render=explicit" async defer></script>
