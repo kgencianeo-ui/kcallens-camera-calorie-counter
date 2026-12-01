@@ -204,23 +204,88 @@ html[data-theme="light"] .week-day[aria-pressed="true"]{color:var(--acc-ink)}
 html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
 @media(max-width:600px){.header-actions{gap:0}.theme-toggle{padding:8px 11px}.hero h1{max-width:16ch}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+#todayPage>#scan{display:none}
+.today-page[hidden],.history-page[hidden],.profile-page[hidden]{display:none}
+.profile-page{padding-bottom:32px}
+.profile-heading,.app-heading,.section-heading,.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-heading{padding:16px 0 8px}
+.profile-heading h1,.app-heading h1{font-size:clamp(30px,7vw,42px)}
+.eyebrow{margin:0 0 5px;color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.12em}
+.profile-heading .unit-toggle{display:grid;gap:4px;color:var(--dim);font-size:12px}
+.profile-heading select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.profile-overview{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.profile-overview[hidden]{display:none}
+.profile-overview h2{margin:0;font-size:20px}
+.profile-overview .helper-text{margin:4px 0}
+.profile-overview .btn{margin-left:auto}
+.avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800}
+.app-heading{padding:18px 0 6px}
+.app-heading .live-clock{margin:0;padding:8px 10px}
+#welcome{margin:0;font-size:clamp(30px,7vw,42px)}
+#log{padding-top:10px}
+#log>h2,#log>.live-clock{display:none}
+.calorie-recommendation{line-height:1.55}
+.goal #goal{width:110px;font-size:26px;font-weight:800;color:var(--ink)}
+.net-calories{margin:4px 0;color:var(--dim);font-size:13px}
+.macro-grid{display:flex;justify-content:space-around;gap:8px;padding:12px 0 0;border-top:1px solid var(--line)}
+.macro-item{display:grid;justify-items:center;gap:3px;font-size:12px;font-weight:700}
+.macro-item small{color:var(--dim);font-size:11px;font-weight:500}
+.macro-ring{position:relative;width:68px;height:68px}
+.macro-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.macro-track,.macro-value{fill:none;stroke-width:6}
+.macro-track{stroke:var(--line)}
+.macro-value{stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .3s}
+.protein-value{stroke:#b9ff39}.carbs-value{stroke:#49c7a6}.fat-value{stroke:#bc91ff}
+.macro-ring strong{position:absolute;inset:0;display:grid;place-items:center;font-size:13px}
+.macro-disclaimer{margin:8px 0 0;color:var(--dim);font-size:11px;text-align:center}
+.quick-tracker{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.quick-stat{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.quick-stat>span,.quick-stat small{display:block;color:var(--dim);font-size:12px}
+.quick-stat strong{display:block;font-size:21px}
+.quick-buttons{display:flex;gap:5px;margin-top:8px}
+.quick-buttons button,.text-button{border:1px solid var(--line);border-radius:9px;padding:5px 9px;background:var(--soft);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.text-button{margin-top:8px}
+.tips-card h3{margin:0 0 6px;font-size:18px}
+.tips-card p{margin:0}
+.meal-section{padding:12px 0}
+.section-heading{margin-bottom:8px}
+.section-heading h2{margin:0;font-size:23px}
+.section-heading>span{color:var(--dim);font-size:13px}
+.meal-section .timeline{margin-top:8px}
+.finish-card{padding:12px}
+.finish-card p{display:none}
+.bottom-nav{grid-template-columns:repeat(3,1fr);width:min(440px,calc(100% - 28px))}
+.scan-fab{position:fixed;z-index:9;right:max(22px,calc((100vw - 760px)/2 + 20px));bottom:88px;border:0;border-radius:999px;padding:15px 20px;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:800;box-shadow:0 12px 32px #0006;cursor:pointer}
+.scan-fab span{margin-left:4px}
+.app-dialog{width:min(520px,calc(100% - 28px));max-height:calc(100dvh - 40px);overflow:auto;padding:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.app-dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+.dialog-heading{margin-bottom:14px}
+.dialog-heading h2,.consent-dialog h2{font-size:25px}
+.icon-button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:26px;cursor:pointer}
+.scan-state{position:absolute;z-index:2;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;background:#08100de8;color:#fff;font-size:14px;font-weight:700}
+.scan-state[hidden]{display:none}
+.spinner{width:17px;height:17px;border:2px solid #ffffff55;border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.consent-dialog p{color:var(--dim);font-size:14px}
+.consent-check{display:flex;align-items:flex-start;gap:9px;margin:16px 0;font-size:14px}
+.consent-check input{margin-top:5px;accent-color:var(--acc)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.imperial-height{display:contents}
+.imperial-height[hidden]{display:none}
+@media(max-width:600px){.quick-tracker{gap:8px}.quick-stat{padding:11px}.scan-fab{right:18px}.profile-overview{align-items:flex-start}.profile-overview .btn{padding:8px 10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo"><i></i>KcalLens</div><div class="header-actions"><nav><a href="#log">Daily log</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☀ Light</button></div></header>
+<header><div class="logo"><i></i>KcalLens</div><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☀ Light</button></header>
 
 <main id="todayPage" class="today-page">
-<div class="hero">
-  <div>
-    <h1>Point your camera at your meal. Get the calories.</h1>
-    <p>KcalLens looks at your plate, identifies each food, estimates the portion and checks nutrition data online. No manual database search or typing grams.</p>
-  </div>
   <div class="scan" id="scan">
     <div class="view" id="view">
       <video id="vid" playsinline muted hidden></video>
       <img id="shot" alt="Captured meal" hidden>
       <div class="ph" id="ph">Start the camera, or upload a photo of your food.</div>
+      <div id="scanState" class="scan-state" hidden><span class="spinner"></span>Scanning food and nutrition…</div>
       <i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i><div class="sweep"></div>
     </div>
     <div class="row">
@@ -234,22 +299,21 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
     <p class="privacy">Photos are sent to Gemini for analysis. Scanned meals and photos are saved only in this browser for your history; they are not synced to the cloud.</p>
     <div class="res" id="res"></div>
   </div>
-</div>
 
 <section id="log">
   <h2 id="welcome">Today’s intake</h2>
   <div class="live-clock"><span>Current local time</span><time id="liveClock" aria-live="off"></time></div>
   <div class="profile-card">
     <h3>Your profile &amp; calorie estimate</h3>
-    <p class="helper-text">Your details stay in this browser. The estimate uses the Mifflin–St Jeor equation with a broad activity multiplier; it is only a starting estimate, not a medically exact target.</p>
+    <p class="helper-text">Your details stay in this browser. This approximate adult estimate uses Mifflin–St Jeor and is not medical advice.</p>
     <form id="profileForm" class="profile-form">
       <label>Name<input id="profileName" name="name" maxlength="40" autocomplete="given-name" placeholder="What should we call you?"></label>
-      <label>Age<input id="profileAge" name="age" type="number" min="18" max="100" step="1" inputmode="numeric" placeholder="18 or older"></label>
+      <label>Age<input id="profileAge" name="age" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="18 or older"></label>
       <label>Sex used for the estimate
         <select id="profileSex" name="sex"><option value="">Select</option><option value="female">Female equation</option><option value="male">Male equation</option><option value="unspecified">Prefer not to say</option></select>
       </label>
-      <label>Height (cm)<input id="profileHeight" name="height" type="number" min="120" max="230" inputmode="decimal" placeholder="e.g. 170"></label>
-      <label>Weight (kg)<input id="profileWeight" name="weight" type="number" min="30" max="300" inputmode="decimal" placeholder="e.g. 70"></label>
+      <label><span id="heightMetricLabel">Height (cm)</span><input id="profileHeight" name="height" type="number" min="120" max="230" inputmode="decimal" placeholder="e.g. 170"></label>
+      <label>Weight (<span id="weightUnit">kg</span>)<input id="profileWeight" name="weight" type="number" min="30" max="300" inputmode="decimal" placeholder="e.g. 70"></label>
       <label>Activity level
         <select id="profileActivity" name="activity"><option value="1.2">Mostly sitting (×1.20)</option><option value="1.375">Light activity (×1.375)</option><option value="1.55">Moderate activity (×1.55)</option><option value="1.725">Very active (×1.725)</option></select>
       </label>
@@ -259,7 +323,7 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
       <button class="btn primary wide" type="submit">Save profile &amp; estimate</button>
     </form>
     <div id="calorieRecommendation" class="calorie-recommendation" role="status" aria-live="polite"></div>
-    <p class="helper-text">The formula estimates resting needs, then applies a self-selected activity multiplier. The goal option adjusts that estimate by a modest amount. Real needs vary with health and daily activity; compare your average intake and weight trend over several weeks and adjust cautiously. This calculator is not for people under 18, pregnancy, or medical conditions—ask a qualified health professional for individual guidance.</p>
+    <p class="helper-text">The safety limits are safeguards, not medical prescriptions. Not for people under 18, pregnancy, or medical conditions; seek a qualified health professional for individual guidance.</p>
   </div>
   <div class="log">
     <div class="ringbox">
@@ -267,8 +331,11 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
       <div class="c"><b id="tot">0</b><span id="left">kcal eaten</span></div>
     </div>
     <div>
-      <div class="goal"><label for="goal">Daily goal</label><input id="goal" type="number" min="800" max="6000" step="50" value="2000"> kcal</div>
+      <div class="goal"><label for="goal">Daily goal</label><input id="goal" type="number" min="1200" max="6000" step="50" value="2000"> kcal</div>
+      <p id="netCalories" class="net-calories">Net 0 kcal · activity calories are estimates</p>
+      <p id="activitySummary" class="helper-text"></p>
       <div class="macros" id="mac"></div>
+      <p class="macro-disclaimer">Illustrative macro targets; not a prescribed nutrition plan.</p>
     </div>
   </div>
   <div class="tracker-card">
@@ -293,11 +360,10 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
     <div id="exerciseList" class="activity-list" aria-live="polite"></div>
   </div>
   <div class="tips-card">
-    <h3>Small healthy steps</h3>
+    <h3>Today’s tip</h3>
     <p id="healthyTip">Build meals around a variety of vegetables, fruits, whole grains, and protein foods when available.</p>
-    <p><strong>Movement ideas:</strong></p>
-    <ul class="tip-list"><li>Start with a comfortable walk or short movement breaks and build gradually.</li><li>Try an activity you enjoy, such as dancing, cycling, or gentle stretching.</li><li>Choose movement that suits your abilities, rest as needed, and stop if you feel unwell.</li></ul>
   </div>
+  <div class="section-heading meal-heading"><h2>Today’s meals</h2></div>
   <div class="timeline" id="list" aria-live="polite"></div>
   <div class="finish-card">
     <h3>Finish your day</h3>
@@ -307,21 +373,6 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
   </div>
 </section>
 
-<section id="how">
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><h3>Frame your plate</h3><p>Open the camera over your meal, or upload a photo you already took.</p></li>
-    <li><h3>Scan</h3><p>AI identifies foods and estimates portions; nutrition values are matched against USDA data.</p></li>
-    <li><h3>Log it</h3><p>Scanned meals update today’s intake automatically. Finish the day to save its summary.</p></li>
-  </ol>
-</section>
-
-<section id="faq">
-  <h2>Questions</h2>
-  <details><summary>How accurate is it?</summary><p>Estimates from a photo are typically within 10–30% of the true value. Hidden ingredients like oil and sauces are the hardest to see. Treat results as a guide and edit your goal to match.</p></details>
-  <details><summary>Where is my data stored?</summary><p>Your profile is stored in this browser’s local storage; meals, photos, daily summaries, water, and activity records are stored in IndexedDB. Photos are also sent to Google Gemini for food identification, and food names are searched in USDA FoodData Central for nutrition values. Data does not sync to other devices; clearing this browser’s site data removes local history. Review the providers’ privacy terms before scanning.</p></details>
-  <details><summary>The camera won’t start.</summary><p>Allow camera access in your browser. If it is still blocked, use Upload photo, which opens your phone’s camera or gallery.</p></details>
-</section>
 </main>
 <main id="historyPage" class="history-page" hidden>
   <section>
@@ -350,16 +401,39 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
     <div class="timeline" id="historyMeals"></div>
   </section>
 </main>
+<main id="profilePage" class="profile-page" hidden>
+  <div class="profile-heading"><div><p class="eyebrow">PERSONAL SETTINGS</p><h1>Profile</h1></div><label class="unit-toggle">Units<select id="unitSystem"><option value="metric">kg / cm</option><option value="imperial">lb / ft</option></select></label></div>
+  <div id="profileOverview" class="profile-overview" hidden></div>
+  <div id="profileMount"></div>
+  <div id="waterMount"></div>
+  <div id="activityMount"></div>
+</main>
 <nav class="bottom-nav" aria-label="Main navigation">
   <button id="todayNav" type="button" aria-current="page">Today</button>
   <button id="historyNav" type="button">History</button>
+  <button id="profileNav" type="button">Profile</button>
 </nav>
-<footer>KcalLens gives general estimates, not medical or dietary advice.</footer>
+<button id="scanFab" class="scan-fab" type="button" aria-label="Scan a meal">＋ <span>Scan</span></button>
 </div>
+<dialog id="scanDialog" class="app-dialog" aria-labelledby="scanTitle"><div class="dialog-heading"><h2 id="scanTitle">Scan a meal</h2><button id="closeScan" class="icon-button" type="button" aria-label="Close scanner">×</button></div><div id="scanHost"></div></dialog>
+<dialog id="consentDialog" class="app-dialog consent-dialog" aria-labelledby="consentTitle"><form id="consentForm"><p class="eyebrow">BEFORE YOUR FIRST SCAN</p><h2 id="consentTitle">Your photo and privacy</h2><p>Your selected food photo is sent to Google Gemini through the KcalLens scan service to identify foods. Nutrition lookup uses USDA FoodData Central. Your meal history and photos are saved in this browser only and are not synced.</p><p>Do not upload sensitive photos or photos of others without permission. Nutrition estimates can be inaccurate and are not medical advice.</p><label class="consent-check"><input id="consentCheck" type="checkbox" required> I understand and agree to send my photo for analysis.</label><div class="dialog-actions"><button id="cancelConsent" class="btn alt" type="button">Not now</button><button class="btn primary" type="submit">Agree and continue</button></div></form></dialog>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
+document.getElementById('scanHost').appendChild(document.getElementById('scan'));
+document.getElementById('profileMount').appendChild(document.querySelector('#log .profile-card'));
+var trackerCards=document.querySelectorAll('#log .tracker-card');
+document.getElementById('waterMount').appendChild(trackerCards[0]);
+document.getElementById('activityMount').appendChild(trackerCards[1]);
+var clockNode=document.querySelector('#log .live-clock');
+var appHeading=document.createElement('div');appHeading.className='app-heading';
+var headingTitle=document.createElement('h1');headingTitle.id='welcome';headingTitle.textContent='Today';
+var dateLabel=document.createElement('p');dateLabel.id='todayDate';dateLabel.className='eyebrow';
+var headingCopy=document.createElement('div');headingCopy.appendChild(dateLabel);headingCopy.appendChild(headingTitle);
+appHeading.appendChild(headingCopy);appHeading.appendChild(clockNode);
+document.getElementById('log').insertBefore(appHeading,document.getElementById('log').firstChild);
+document.querySelector('#log>h2').id='legacyWelcome';
 var API_URL='https://kcallens-scan.kgencianeo.workers.dev';
 var TURNSTILE_SITE_KEY='0x4AAAAAAGbYoyc5RCGU_Iq5';
 var theme='dark';
@@ -372,9 +446,17 @@ themeButton.title='Switch to '+(theme==='dark'?'light':'dark')+' mode';
 var DB_NAME='kcallens-local-history',DB_VERSION=2;
 var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',pendingBlob=null,logItems=[],goal=2000,db=null,photoUrls={today:[],history:[]};
 var profile=null,profileLoadError='',activityState={date:dateKey(),waterMl:0,waterGoal:2000,exercises:[]};
+var unitSystem='metric',consentPending=false,unitPreferenceSaved=false;
+try{var storedUnits=localStorage.getItem('kl-units');if(storedUnits){unitSystem=storedUnits==='imperial'?'imperial':'metric';unitPreferenceSaved=true}}catch(error){}
+try{if(localStorage.getItem('kl-photo-consent')==='accepted')$('consentDialog').dataset.accepted='true'}catch(error){}
+$('unitSystem').value=unitSystem;
+document.querySelector('#heightMetricLabel').firstChild.textContent=unitSystem==='metric'?'Height (cm)':'Height (ft, decimal)';
+$('weightUnit').textContent=unitSystem==='metric'?'kg':'lb';
+$('todayDate').textContent=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
 try{goal=+localStorage.getItem('kl-goal')||2000}catch(e){}
-$('goal').value=goal;
 try{profile=JSON.parse(localStorage.getItem('kl-profile')||'null')}catch(error){profile=null;profileLoadError='Could not read the saved profile in this browser: '+error.message}
+var calorieFloor=profile&&profile.sex==='male'?1500:1200;
+goal=Math.max(calorieFloor,Math.min(6000,goal));$('goal').value=goal;$('goal').min=calorieFloor;
 
 function dateKey(date){
   var d=date||new Date(),year=d.getFullYear(),month=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
@@ -481,52 +563,116 @@ function applyProfile(profileData){
   $('profileName').value=profileData.name||'';
   $('profileAge').value=profileData.age||'';
   $('profileSex').value=profileData.sex||'';
-  $('profileHeight').value=profileData.height||'';
-  $('profileWeight').value=profileData.weight||'';
+  var heightCm=Number(profileData.heightCm)||Number(profileData.height)*(profileData.units==='imperial'?30.48:1);
+  var weightKg=Number(profileData.weightKg)||Number(profileData.weight)*(profileData.units==='imperial'?0.45359237:1);
+  if(profileData.units&&!unitPreferenceSaved)unitSystem=profileData.units==='imperial'?'imperial':'metric';
+  $('unitSystem').value=unitSystem;
+  $('profileHeight').value=heightCm?formatUnit(heightCm/(unitSystem==='imperial'?30.48:1),unitSystem==='imperial'?1:1):'';
+  $('profileWeight').value=weightKg?formatUnit(weightKg/(unitSystem==='imperial'?0.45359237:1),1):'';
+  updateUnitLabels();
   $('profileActivity').value=profileData.activity||'1.2';
   $('profileGoal').value=profileData.goal||'maintain';
   updateProfileDisplay();
+  renderProfileOverview();
+}
+function formatUnit(value,places){return Number(value.toFixed(places))}
+function profileMeasurements(){
+  var height=Number($('profileHeight').value),weight=Number($('profileWeight').value);
+  if(unitSystem==='imperial')return{heightCm:height*30.48,weightKg:weight*0.45359237};
+  return{heightCm:height,weightKg:weight};
+}
+function updateUnitLabels(){
+  $('heightMetricLabel').textContent=unitSystem==='metric'?'Height (cm)':'Height (ft, decimal)';
+  $('profileHeight').placeholder=unitSystem==='metric'?'e.g. 170':'e.g. 5.6';
+  $('profileHeight').min=unitSystem==='metric'?'120':'3.9';$('profileHeight').max=unitSystem==='metric'?'230':'7.5';
+  $('profileWeight').min=unitSystem==='metric'?'30':'66';$('profileWeight').max=unitSystem==='metric'?'300':'661';
+  $('profileWeight').placeholder=unitSystem==='metric'?'e.g. 70':'e.g. 154';
+  $('weightUnit').textContent=unitSystem==='metric'?'kg':'lb';
+}
+function renderProfileOverview(){
+  var overview=$('profileOverview'),card=document.querySelector('#profileMount .profile-card');
+  if(!profile){overview.hidden=true;card.hidden=false;return}
+  overview.hidden=false;card.hidden=true;overview.textContent='';
+  var avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=(profile.name||'K').trim().charAt(0).toUpperCase();
+  var details=document.createElement('div'),name=document.createElement('h2'),summary=document.createElement('p'),edit=document.createElement('button');
+  name.textContent=profile.name||'Your profile';summary.className='helper-text';
+  var measurement=profileMeasurementsFromSaved(profile),bmi=measurement.heightCm&&measurement.weightKg?measurement.weightKg/Math.pow(measurement.heightCm/100,2):0;
+  summary.textContent=(profile.age?profile.age+' years old · ':'')+(bmi?'BMI '+bmi.toFixed(1)+' · ':'')+'Calorie target '+goal+' kcal/day';
+  edit.type='button';edit.id='editProfile';edit.className='btn alt';edit.textContent='Edit';edit.onclick=function(){card.hidden=false;overview.hidden=true};
+  var recommendation=document.createElement('p');recommendation.className='helper-text';recommendation.textContent=$('calorieRecommendation').textContent;
+  details.appendChild(name);details.appendChild(summary);details.appendChild(recommendation);overview.appendChild(avatar);overview.appendChild(details);overview.appendChild(edit);
+}
+function profileMeasurementsFromSaved(data){
+  return{heightCm:Number(data.heightCm)||Number(data.height)*(data.units==='imperial'?30.48:1),weightKg:Number(data.weightKg)||Number(data.weight)*(data.units==='imperial'?0.45359237:1)};
 }
 function updateProfileDisplay(){
   var name=$('profileName').value.trim();
-  $('welcome').textContent=name?name+"'s intake":"Today’s intake";
-  $('healthyTip').textContent=name?'Hi '+name+' — build meals around a variety of vegetables, fruits, whole grains, and protein foods when available.':'Build meals around a variety of vegetables, fruits, whole grains, and protein foods when available.';
-  var age=Number($('profileAge').value),height=Number($('profileHeight').value),weight=Number($('profileWeight').value),sex=$('profileSex').value,activity=Number($('profileActivity').value),goalType=$('profileGoal').value;
+  $('welcome').textContent=name?name+"'s day":"Today";
+  var measurements=profileMeasurements(),height=measurements.heightCm,weight=measurements.weightKg;
+  var age=Number($('profileAge').value),sex=$('profileSex').value,activity=Number($('profileActivity').value),goalType=$('profileGoal').value;
+  calorieFloor=sex==='male'?1500:1200;$('goal').min=calorieFloor;
   var output=$('calorieRecommendation');
   if(!age&&!height&&!weight){output.textContent='Fill in age, height, weight, sex used for the estimate, and activity level to get an estimate.';return null}
   if(age<18||age>100||!Number.isInteger(age)||height<120||height>230||weight<30||weight>300||!sex||sex==='unspecified'||!Number.isFinite(activity)||['maintain','lose','gain'].indexOf(goalType)===-1){
     output.textContent=age>0&&age<18?'Adult calorie estimates are not shown for people under 18. Please ask a qualified health professional for guidance.':'Complete the adult profile fields (or choose “Prefer not to say” to keep your current manual goal) to calculate an estimate.';
     return null;
   }
+  var bmi=weight/Math.pow(height/100,2);
+  if(goalType==='lose'&&bmi<18.5){output.textContent='BMI '+bmi.toFixed(1)+' is below the usual healthy range. A weight-loss target is not offered; please discuss goals with a qualified health professional.';return null}
+  if(goalType==='lose'&&bmi>=40){output.textContent='BMI '+bmi.toFixed(1)+' is in a range where individualized clinical guidance is important. A weight-loss calorie target is not offered.';return null}
   var bmr=10*weight+6.25*height-5*age+(sex==='male'?5:-161),maintenance=bmr*activity;
   var estimate=maintenance+(goalType==='lose'?-300:goalType==='gain'?250:0);
-  if(!Number.isFinite(estimate)||estimate<1200||estimate>6000){
-    output.textContent='This formula gives an unusually low or high result. Your current daily goal is unchanged; please seek qualified guidance for an appropriate target.';
+  var floor=sex==='male'?1500:1200;
+  if(!Number.isFinite(estimate)||estimate<floor||estimate>6000){
+    output.textContent='BMI '+bmi.toFixed(1)+'. This estimate falls below the '+floor+' kcal/day safety floor or outside the calculator range. Your current goal is unchanged; consult a qualified health professional.';
     return null;
   }
   estimate=Math.round(estimate/50)*50;
   maintenance=Math.round(maintenance/50)*50;
-  output.textContent='Estimated maintenance: about '+maintenance+' kcal/day. Suggested starting goal: about '+estimate+' kcal/day. This is an equation-based estimate, not an exact measurement.';
+  output.textContent='BMI '+bmi.toFixed(1)+'. Estimated maintenance: about '+maintenance+' kcal/day. Suggested starting goal: about '+estimate+' kcal/day (minimum '+floor+' kcal/day). Estimates are not medical advice.'+(bmi>=30?' A clinician can help assess goals safely.':'');
   return{target:estimate,maintenance:maintenance};
 }
 function emptyActivity(date){
   return{date:date,waterMl:0,waterGoal:2000,exercises:[]};
 }
+function activityKcal(exercise){
+  if(Number.isFinite(Number(exercise.kcalBurned))&&Number(exercise.kcalBurned)>0)return Number(exercise.kcalBurned);
+  var weight=profile?profileMeasurementsFromSaved(profile).weightKg:0;
+  if(!weight)return 0;
+  var mets={Walking:3.3,Cycling:6.8,'Strength training':3.5,'Yoga or stretching':2.5,Swimming:6,'Other movement':3};
+  return Math.round(Math.max(0,(mets[exercise.type]||3)-1)*3.5*weight/200*(Number(exercise.minutes)||0));
+}
+function updateTip(){
+  var total=totals(logItems),water=Number(activityState.waterMl)||0,exerciseMinutes=activityState.exercises.reduce(function(sum,item){return sum+(Number(item.minutes)||0)},0);
+  var targetWater=Math.max(250,Number(activityState.waterGoal)||2000)+Math.min(1000,Math.floor(exerciseMinutes/30)*250);
+  var weight=profile?profileMeasurementsFromSaved(profile).weightKg:0,proteinTarget=weight?weight*.8:goal*.15/4;
+  if(water<targetWater*.55){$('healthyTip').textContent='Water is '+water+' of about '+targetWater+' ml today. Add a glass when convenient; adjust this estimate for your needs.';return}
+  if(logItems.length&&total.p<proteinTarget*.65){$('healthyTip').textContent='Protein is about '+Math.round(total.p)+' g so far. A protein food at a later meal may help round out your day; this target is only an estimate.';return}
+  if(!logItems.length){$('healthyTip').textContent='Log a meal to get a nutrition tip based on today’s intake.';return}
+  if(!exerciseMinutes){$('healthyTip').textContent='You have logged '+Math.round(total.p)+' g protein and '+water+' ml water. Movement is optional—try a comfortable short walk or stretch if it suits you.';return}
+  $('healthyTip').textContent='You have logged '+Math.round(total.p)+' g protein, '+water+' ml water, and '+exerciseMinutes+' minutes of movement today.';
+}
 function renderActivity(){
-  var water=Math.max(0,Number(activityState.waterMl)||0),waterGoal=Math.max(250,Number(activityState.waterGoal)||2000),percent=Math.min(100,water/waterGoal*100);
+  var water=Math.max(0,Number(activityState.waterMl)||0),baseGoal=Math.max(250,Number(activityState.waterGoal)||2000);
+  var exerciseMinutes=activityState.exercises.reduce(function(sum,item){return sum+(Number(item.minutes)||0)},0);
+  var waterGoal=baseGoal+Math.min(1000,Math.floor(exerciseMinutes/30)*250),percent=Math.min(100,water/waterGoal*100);
   $('waterAmount').textContent=water+' ml';$('waterStatus').textContent=water+' / '+waterGoal+' ml';
-  $('waterGoal').value=waterGoal;$('waterBar').style.width=percent+'%';
+  $('waterGoal').value=baseGoal;$('waterBar').style.width=percent+'%';
   $('waterProgress').setAttribute('aria-valuemax',waterGoal);$('waterProgress').setAttribute('aria-valuenow',water);
   $('undoWater').disabled=water===0;
+  var burn=activityState.exercises.reduce(function(sum,item){return sum+activityKcal(item)},0),hasWeight=!!(profile&&profileMeasurementsFromSaved(profile).weightKg);
+  $('netCalories').textContent=hasWeight?'Net '+Math.round(totals(logItems).kcal-burn)+' kcal · activity calories estimated':'Net calories unavailable until you add a weight in Profile';
+  $('activitySummary').textContent=exerciseMinutes+' min movement · '+(hasWeight?Math.round(burn)+' kcal estimated':'calorie estimate needs a saved weight')+' · water goal '+waterGoal+' ml';
   var list=$('exerciseList');list.textContent='';
-  if(!activityState.exercises.length){var empty=document.createElement('div');empty.className='helper-text';empty.textContent='No activity recorded today yet.';list.appendChild(empty);return}
+  if(!activityState.exercises.length){var empty=document.createElement('div');empty.className='helper-text';empty.textContent='No activity recorded today yet.';list.appendChild(empty);updateTip();return}
   activityState.exercises.forEach(function(exercise){
     var entry=document.createElement('div');entry.className='activity-entry';
-    var label=document.createElement('span');label.textContent=exercise.type+' · '+exercise.minutes+' min';
+    var label=document.createElement('span');label.textContent=exercise.type+' · '+exercise.minutes+' min'+(hasWeight?' · '+Math.round(activityKcal(exercise))+' kcal estimated':' · calorie estimate needs a saved weight');
     var remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+exercise.type+' activity');
     remove.onclick=function(){persistActivity(function(next){next.exercises=next.exercises.filter(function(item){return item.id!==exercise.id})})};
     entry.appendChild(label);entry.appendChild(remove);list.appendChild(entry);
   });
+  updateTip();
 }
 var activityQueue=Promise.resolve();
 function persistActivity(update){
@@ -547,23 +693,37 @@ function setActivityDate(date){
 function renderHistoryActivity(target,activity){
   target.textContent='';target.hidden=false;
   var heading=document.createElement('h2');heading.textContent='Water & movement';
-  var water=document.createElement('p');water.textContent='Water: '+(Number(activity.waterMl)||0)+' ml of '+(Number(activity.waterGoal)||2000)+' ml';
   var exercise=document.createElement('p'),minutes=activity.exercises.reduce(function(sum,item){return sum+(Number(item.minutes)||0)},0);
-  exercise.textContent=activity.exercises.length?'Activities: '+activity.exercises.map(function(item){return item.type+' ('+item.minutes+' min)'}).join(', ')+' · '+minutes+' min total':'No activities recorded for this day.';
+  var baseGoal=Math.max(250,Number(activity.waterGoal)||2000),waterGoal=baseGoal+Math.min(1000,Math.floor(minutes/30)*250);
+  var water=document.createElement('p');water.textContent='Water: '+(Number(activity.waterMl)||0)+' ml of estimated '+waterGoal+' ml goal (base '+baseGoal+' ml)';
+  var hasWeight=!!(profile&&profileMeasurementsFromSaved(profile).weightKg),burn=activity.exercises.reduce(function(sum,item){return sum+activityKcal(item)},0);
+  exercise.textContent=activity.exercises.length?'Activities: '+activity.exercises.map(function(item){return item.type+' ('+item.minutes+' min'+(hasWeight?', '+Math.round(activityKcal(item))+' kcal estimated':'')+')'}).join(', ')+' · '+minutes+' min'+(hasWeight?' · '+Math.round(burn)+' kcal estimated':' · calorie estimate needs a saved weight'):'No activities recorded for this day.';
   target.appendChild(heading);target.appendChild(water);target.appendChild(exercise);
 }
 $('profileForm').onsubmit=function(event){
   event.preventDefault();
-  profile={name:$('profileName').value.trim(),age:$('profileAge').value,sex:$('profileSex').value,height:$('profileHeight').value,weight:$('profileWeight').value,activity:$('profileActivity').value,goal:$('profileGoal').value};
+  var measurements=profileMeasurements();
+  profile={name:$('profileName').value.trim(),age:$('profileAge').value,sex:$('profileSex').value,heightCm:measurements.heightCm,weightKg:measurements.weightKg,units:unitSystem,activity:$('profileActivity').value,goal:$('profileGoal').value};
   try{localStorage.setItem('kl-profile',JSON.stringify(profile))}catch(error){$('calorieRecommendation').textContent='Could not save your profile in this browser: '+error.message;return}
   profileLoadError='';
   var estimate=updateProfileDisplay();
-  if(estimate){goal=estimate.target;$('goal').value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){$('calorieRecommendation').textContent+=' Your profile was saved, but the calorie goal could not be saved.'}draw()}
+  if(goal<calorieFloor){goal=calorieFloor;$('goal').value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){$('calorieRecommendation').textContent+=' Could not save the minimum calorie goal.'}}
+  if(estimate){goal=estimate.target;$('goal').value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){$('calorieRecommendation').textContent+=' Your profile was saved, but the calorie goal could not be saved.'}}
+  draw();
+  renderProfileOverview();
 };
 ['profileName','profileAge','profileSex','profileHeight','profileWeight','profileActivity','profileGoal'].forEach(function(id){
   $(id).oninput=updateProfileDisplay;
   $(id).onchange=updateProfileDisplay;
 });
+$('unitSystem').onchange=function(){
+  var measurements=profileMeasurements(),next=this.value==='imperial'?'imperial':'metric';
+  unitSystem=next;unitPreferenceSaved=true;
+  $('profileHeight').value=measurements.heightCm?formatUnit(measurements.heightCm/(next==='imperial'?30.48:1),1):'';
+  $('profileWeight').value=measurements.weightKg?formatUnit(measurements.weightKg/(next==='imperial'?0.45359237:1),1):'';
+  updateUnitLabels();updateProfileDisplay();
+  try{localStorage.setItem('kl-units',unitSystem)}catch(error){$('calorieRecommendation').textContent='Units changed for this visit, but the preference could not be saved.'}
+};
 $('addWater250').onclick=function(){persistActivity(function(next){next.waterMl=(Number(next.waterMl)||0)+250})};
 $('addWater500').onclick=function(){persistActivity(function(next){next.waterMl=(Number(next.waterMl)||0)+500})};
 $('undoWater').onclick=function(){persistActivity(function(next){next.waterMl=Math.max(0,(Number(next.waterMl)||0)-250)})};
@@ -575,11 +735,12 @@ $('exerciseForm').onsubmit=function(event){
   event.preventDefault();
   var minutes=Number($('exerciseMinutes').value);
   if(!Number.isInteger(minutes)||minutes<1||minutes>600){$('exerciseMinutes').focus();return}
-  var item={id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'activity-'+Date.now()),type:$('exerciseType').value,minutes:minutes};
+  var item={id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'activity-'+Date.now()),type:$('exerciseType').value,minutes:minutes,kcalBurned:0};
+  item.kcalBurned=activityKcal(item);
   persistActivity(function(next){next.exercises.push(item)});
   $('exerciseMinutes').value='';
 };
-function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b;$('scanPhoto').disabled=b}
+function setBusy(b){view.classList.toggle('busy',b);$('scanState').hidden=!b;$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b;$('scanPhoto').disabled=b}
 function showImg(blob){if(shot.src&&shot.src.indexOf('blob:')===0)URL.revokeObjectURL(shot.src);shot.src=URL.createObjectURL(blob);shot.hidden=false;vid.hidden=true;ph.hidden=true}
 function stopCam(){if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}}
 function localTime(date){return date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})}
@@ -591,10 +752,11 @@ function updateClock(){
 updateClock();
 window.setInterval(updateClock,1000);
 
-window.kcalLensTurnstileReady=function(){
-  if(!window.turnstile||TURNSTILE_SITE_KEY.indexOf('REPLACE_')===0)return;
+function renderTurnstile(){
+  if(!$('scanDialog').open||!window.turnstile||window.kcalLensWidget||TURNSTILE_SITE_KEY.indexOf('REPLACE_')===0)return;
   window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',appearance:'always',callback:function(token){turnstileToken=token;msg.textContent=pendingBlob?'Security check complete. Tap Scan photo when you are ready.':''},'expired-callback':function(){turnstileToken='';msg.textContent='Security check expired. Complete it again before scanning.'},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
-};
+}
+window.kcalLensTurnstileReady=renderTurnstile;
 
 $('cam').onclick=function(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Camera not available here. Use Upload photo instead.';return}
@@ -627,6 +789,12 @@ $('file').onchange=function(event){
 
 function analyze(blob){
   res.className='res';res.textContent='';
+  if($('consentDialog').dataset.accepted!=='true'){
+    pendingBlob=blob;consentPending=true;
+    if(!$('consentDialog').open)$('consentDialog').showModal();
+    return;
+  }
+  if(!navigator.onLine){pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='You appear to be offline. Reconnect to the internet, then tap Scan photo again.';return}
   if(!turnstileToken){pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='Complete the security check below, then tap Scan photo.';return}
   setBusy(true);msg.textContent='Identifying foods and checking USDA nutrition…';
   var reader=new FileReader();
@@ -648,14 +816,14 @@ function analyze(blob){
         });
         return renderRes(data.note,blob);
       })
-      .catch(function(error){msg.textContent=error.message||'The scan could not be completed. Please try again.'})
+      .catch(function(error){msg.textContent=!navigator.onLine?'Connection lost while scanning. Reconnect and try again.':error instanceof TypeError?'Could not reach the scan service. Check your connection and try again.':error.message||'The scan could not be completed. Please try again.'})
       .finally(function(){turnstileToken='';setBusy(false);if(window.turnstile&&window.kcalLensWidget)window.turnstile.reset(window.kcalLensWidget)});
   };
   reader.readAsDataURL(blob);
 }
 function renderRes(note,photo){
   res.textContent='';
-  if(!last.length){msg.textContent=note||'No food detected. Try again.';return Promise.resolve()}
+  if(!last.length){msg.textContent='No food detected. Try a clear photo focused on the meal.'+(note?' '+note:'');return Promise.resolve()}
   var complete=last.every(function(item){return item.kcal!==null}),sum=totals(last);
   if(complete){
     var now=new Date(),meal={id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'meal-'+Date.now()+'-'+Math.random().toString(36).slice(2)),date:dateKey(now),sortAt:now.toISOString(),time:localTime(now),name:last.map(function(item){return item.name}).join(', '),foods:last,kcal:sum.kcal,p:sum.p,c:sum.c,f:sum.f,photo:photo};
@@ -692,8 +860,22 @@ function draw(){
   var remaining=goal-sum.kcal;$('left').textContent=remaining>=0?Math.round(remaining)+' kcal left':Math.round(-remaining)+' kcal over';
   $('arc').style.strokeDashoffset=590.6*(1-Math.min(1,sum.kcal/goal));
   $('mac').textContent='';
-  [['Protein',sum.p],['Carbs',sum.c],['Fat',sum.f]].forEach(function(macro){var node=document.createElement('div');node.textContent=Math.round(macro[1])+'g ';var label=document.createElement('span');label.textContent=macro[0];node.appendChild(label);$('mac').appendChild(node)});
+  var weight=profile?profileMeasurementsFromSaved(profile).weightKg:0;
+  var targets=[weight?weight*.8:goal*.15/4,goal*.5/4,goal*.3/9],values=[sum.p,sum.c,sum.f],names=['Protein','Carbs','Fat'],colors=['protein-value','carbs-value','fat-value'];
+  values.forEach(function(value,index){
+    var item=document.createElement('div');item.className='macro-item';
+    var ring=document.createElement('div');ring.className='macro-ring';
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 72 72');svg.setAttribute('aria-hidden','true');
+    var track=document.createElementNS('http://www.w3.org/2000/svg','circle');track.setAttribute('cx','36');track.setAttribute('cy','36');track.setAttribute('r','30');track.setAttribute('class','macro-track');
+    var arc=document.createElementNS('http://www.w3.org/2000/svg','circle');arc.setAttribute('cx','36');arc.setAttribute('cy','36');arc.setAttribute('r','30');arc.setAttribute('class','macro-value '+colors[index]);arc.style.strokeDashoffset=188.5*(1-Math.min(1,value/targets[index]));
+    svg.appendChild(track);svg.appendChild(arc);
+    var amount=document.createElement('strong');amount.textContent=Math.round(value)+'g';ring.appendChild(svg);ring.appendChild(amount);
+    var label=document.createElement('span');label.textContent=names[index];
+    var target=document.createElement('small');target.textContent=Math.round(value)+' / '+Math.round(targets[index])+'g';
+    item.appendChild(ring);item.appendChild(label);item.appendChild(target);$('mac').appendChild(item);
+  });
   renderTimeline($('list'),logItems,'today',true);
+  updateTip();
 }
 function refreshFinishStatus(){
   getDay(dateKey()).then(function(day){
@@ -736,13 +918,29 @@ function loadHistory(date){
     renderTimeline($('historyMeals'),meals,'history',false);
   }).catch(function(error){$('historyMeals').textContent='Could not load saved history: '+error.message});
 }
-function showPage(history){
-  $('todayPage').hidden=history;$('historyPage').hidden=!history;
-  $('todayNav').setAttribute('aria-current',history?'false':'page');$('historyNav').setAttribute('aria-current',history?'page':'false');
-  if(history)loadHistory($('historyDate').value||dateKey());
+function showPage(page){
+  var active=page==='history'?'history':page==='profile'?'profile':'today';
+  $('todayPage').hidden=active!=='today';$('historyPage').hidden=active!=='history';$('profilePage').hidden=active!=='profile';
+  $('todayNav').setAttribute('aria-current',active==='today'?'page':'false');
+  $('historyNav').setAttribute('aria-current',active==='history'?'page':'false');
+  $('profileNav').setAttribute('aria-current',active==='profile'?'page':'false');
+  $('scanFab').hidden=active!=='today';
+  if(active==='history')loadHistory($('historyDate').value||dateKey());
 }
-$('todayNav').onclick=function(){showPage(false)};
-$('historyNav').onclick=function(){showPage(true)};
+$('todayNav').onclick=function(){showPage('today')};
+$('historyNav').onclick=function(){showPage('history')};
+$('profileNav').onclick=function(){showPage('profile')};
+$('scanFab').onclick=function(){if(!$('scanDialog').open)$('scanDialog').showModal();renderTurnstile()};
+$('closeScan').onclick=function(){stopCam();$('scanDialog').close()};
+$('scanDialog').addEventListener('close',stopCam);
+$('consentForm').onsubmit=function(event){
+  event.preventDefault();
+  if(!$('consentCheck').checked)return;
+  try{localStorage.setItem('kl-photo-consent','accepted')}catch(error){msg.textContent='Consent could not be saved in this browser, so the photo was not sent.';return}
+  $('consentDialog').dataset.accepted='true';$('consentDialog').close();
+  if(consentPending&&pendingBlob){var blob=pendingBlob;pendingBlob=null;consentPending=false;analyze(blob)}
+};
+$('cancelConsent').onclick=function(){$('consentDialog').close();consentPending=false};
 $('themeToggle').onclick=function(){
   theme=theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=theme;
@@ -756,9 +954,11 @@ $('previousWeek').onclick=function(){var date=dateFromKey($('historyDate').value
 $('nextWeek').onclick=function(){var date=dateFromKey($('historyDate').value);date.setDate(date.getDate()+7);loadHistory(dateKey(date))};
 $('currentWeek').onclick=function(){var today=dateKey();$('historyDate').value=today;loadHistory(today)};
 $('finishDay').onclick=finishDay;
-$('goal').onchange=function(){goal=Math.min(6000,Math.max(800,+this.value||2000));this.value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){msg.textContent='Could not save your calorie goal in this browser.'}draw()};
+$('goal').onchange=function(){goal=Math.min(6000,Math.max(calorieFloor,+this.value||calorieFloor));this.value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){msg.textContent='Could not save your calorie goal in this browser.'}draw()};
 applyProfile(profile||{});
+if(profile){$('goal').min=calorieFloor;goal=Math.max(calorieFloor,goal);$('goal').value=goal}
 if(profileLoadError)$('calorieRecommendation').textContent=profileLoadError;
+if(!profile)showPage('profile');
 dbReady.then(function(){
   return Promise.all([getMeals(),setActivityDate(dateKey())]).then(function(results){logItems=results[0].filter(function(meal){return meal.date===dateKey()});logItems.sort(function(a,b){return a.sortAt.localeCompare(b.sortAt)});draw();refreshFinishStatus();loadHistory(dateKey())});
 }).catch(function(error){msg.textContent='Local meal history is unavailable: '+error.message;$('finishStatus').textContent='Local photo storage could not be opened.'});
