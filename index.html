@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080d0a;--card:#111914;--ink:#f2f8f3;--dim:#93a49a;--line:#25342b;--acc:#b9ff39;--acc-ink:#11190b;--teal:#b9ff39;--cam:#050805;
+:root{--bg:#080d0a;--card:#111914;--ink:#f2f8f3;--dim:#93a49a;--line:#25342b;--acc:#b9ff39;--acc-ink:#11190b;--teal:#b9ff39;--cam:#050805;--surface:linear-gradient(145deg,#151f18,#0f1611);--field:#0b100d;--soft:#ffffff08;--shadow:0 16px 50px #0005;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
@@ -82,7 +82,7 @@ header nav a{font-size:14px}
 .hero{display:block;padding:18px 0 28px}
 .hero h1{font-size:clamp(34px,8vw,52px);letter-spacing:-.04em}
 .hero p{font-size:15px;margin-top:10px;color:var(--dim)}
-.scan,.ringbox,.history-summary,.finish-card{background:linear-gradient(145deg,#151f18,#0f1611);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 16px 50px #0005}
+.scan,.ringbox,.history-summary,.finish-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
 .view{aspect-ratio:16/10;border-radius:18px}
 .row{gap:10px}
 .btn{border-radius:14px;padding:12px 16px}
@@ -101,8 +101,8 @@ section h2{font-size:28px;margin-bottom:16px}
 .ringbox .c b{font-size:40px;color:var(--acc)}
 .ringbox .c span{font-size:12px}
 .goal{font-size:13px;margin:0 0 12px}
-.goal input{width:86px;background:#0b100d;border-color:var(--line)}
-.live-clock{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 16px;padding:12px 14px;background:#ffffff08;border:1px solid var(--line);border-radius:14px;color:var(--dim);font-size:13px}
+.goal input{width:86px;background:var(--field);border-color:var(--line)}
+.live-clock{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 16px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;color:var(--dim);font-size:13px}
 .live-clock time{color:var(--acc);font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
 .macros{gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:0}
 .timeline{position:relative;margin:20px 0 0;padding-left:22px}
@@ -119,11 +119,11 @@ section h2{font-size:28px;margin-bottom:16px}
 .finish-card{margin-top:18px}
 .finish-card p{color:var(--dim);font-size:14px;margin:4px 0 12px}
 .finish-card .btn{width:100%}
-.profile-card,.tracker-card,.tips-card{margin:18px 0;padding:16px;background:linear-gradient(145deg,#151f18,#0f1611);border:1px solid var(--line);border-radius:20px}
+.profile-card,.tracker-card,.tips-card{margin:18px 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .profile-card h3,.tracker-card h3,.tips-card h3{margin:0 0 10px;font-size:19px}
 .profile-form,.exercise-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .profile-form label,.exercise-form label{display:grid;gap:4px;color:var(--dim);font-size:13px}
-.profile-form input,.profile-form select,.exercise-form input,.exercise-form select,.tracker-goal input{min-width:0;width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#0b100d;color:var(--ink)}
+.profile-form input,.profile-form select,.exercise-form input,.exercise-form select,.tracker-goal input{min-width:0;width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
 .profile-form .wide,.exercise-form .wide{grid-column:1/-1}
 .profile-form .btn,.exercise-form .btn{width:100%}
 .helper-text,.tracker-note{margin:8px 0;color:var(--dim);font-size:12px}
@@ -136,7 +136,7 @@ section h2{font-size:28px;margin-bottom:16px}
 .tracker-goal{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .tracker-goal input{width:90px}
 .activity-list{display:grid;gap:8px;margin-top:12px}
-.activity-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#ffffff08;border-radius:12px;font-size:14px}
+.activity-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:var(--soft);border-radius:12px;font-size:14px}
 .activity-entry button{border:0;background:none;color:var(--dim);text-decoration:underline;font:inherit;font-size:12px;cursor:pointer}
 .tips-card p{margin:8px 0;color:var(--dim);font-size:14px}
 .tip-list{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:14px}
@@ -172,11 +172,43 @@ section h2{font-size:28px;margin-bottom:16px}
 .steps h3{font-size:18px}
 details{border-color:var(--line)}
 @media(max-width:600px){.wrap{padding:0 14px}.hero{padding-top:12px}.log{grid-template-columns:1fr}.ringbox{margin:0 auto 8px}.macros{justify-content:center}.meal-card{grid-template-columns:60px 1fr auto;gap:9px;padding:10px}.meal-photo{width:60px;height:60px}.meal-kcal{font-size:16px}.steps{grid-template-columns:1fr}.history-tools{align-items:flex-start;flex-direction:column}.history-tools input{width:100%}.week-picker{padding:10px}.week-days{gap:2px}.week-day{padding:8px 0 10px}.week-day span{font-size:10px}.profile-form,.exercise-form{grid-template-columns:1fr}.profile-form .wide,.exercise-form .wide{grid-column:auto}.tracker-head{align-items:flex-start;flex-direction:column}}
+.header-actions{display:flex;align-items:center;gap:16px}
+.theme-toggle{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.theme-toggle:hover{transform:translateY(-1px);border-color:var(--acc)}
+.theme-toggle:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+body,.scan,.ringbox,.history-summary,.finish-card,.profile-card,.tracker-card,.tips-card,.meal-card,.week-picker,.bottom-nav{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+body{background-image:radial-gradient(ellipse at 50% -20%,#1d2b1d 0%,var(--bg) 55%)}
+.hero{padding-bottom:22px}
+.hero h1{max-width:14ch}
+section h2{letter-spacing:-.03em}
+.scan,.profile-card,.tracker-card,.tips-card,.finish-card,.history-summary,.history-activity,.week-picker{border-radius:22px}
+.scan,.profile-card,.tracker-card,.tips-card,.finish-card{box-shadow:var(--shadow)}
+.meal-card{box-shadow:0 8px 24px #0002}
+.btn,.week-day,.week-controls button,.bottom-nav button{transition:transform .18s ease,filter .18s ease,background-color .18s ease}
+.btn:not(:disabled):hover,.week-controls button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.bottom-nav{background:color-mix(in srgb,var(--card) 90%,transparent);border-color:var(--line)}
+.tracker-progress{background:var(--line)}
+.activity-entry,.live-clock{background:var(--soft)}
+html[data-theme="light"]{--bg:#f4f7f1;--card:#ffffff;--ink:#17231b;--dim:#68766d;--line:#dce5dc;--acc:#79bd18;--acc-ink:#102006;--teal:#458b14;--cam:#e8eee8;--surface:linear-gradient(145deg,#ffffff,#f7faf6);--field:#f8faf7;--soft:#17231b0a;--shadow:0 12px 32px #263a2912;color-scheme:light}
+html[data-theme="light"] body{background-image:radial-gradient(ellipse at 50% -20%,#e0eed6 0%,var(--bg) 58%)}
+html[data-theme="light"] .btn.alt{background:#ffffff;color:var(--ink)}
+html[data-theme="light"] .view{background:var(--cam)}
+html[data-theme="light"] .view .ph{color:#5d6e61}
+html[data-theme="light"] .timeline:before{background:#c9d7c9}
+html[data-theme="light"] .meal-card{background:var(--card);box-shadow:0 8px 24px #263a2910}
+html[data-theme="light"] .meal-card:before{box-shadow:0 0 12px #79bd1840}
+html[data-theme="light"] .tracker-progress{background:#e2eadf}
+html[data-theme="light"] .bottom-nav{background:#fffffff0;border-color:#dce5dc;box-shadow:0 12px 40px #263a2920}
+html[data-theme="light"] .week-controls button{background:#f8faf7;color:var(--ink)}
+html[data-theme="light"] .week-day[aria-pressed="true"]{color:var(--acc-ink)}
+html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
+@media(max-width:600px){.header-actions{gap:0}.theme-toggle{padding:8px 11px}.hero h1{max-width:16ch}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo"><i></i>KcalLens</div><nav><a href="#log">Daily log</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav></header>
+<header><div class="logo"><i></i>KcalLens</div><div class="header-actions"><nav><a href="#log">Daily log</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☀ Light</button></div></header>
 
 <main id="todayPage" class="today-page">
 <div class="hero">
@@ -330,6 +362,13 @@ details{border-color:var(--line)}
 var $=function(id){return document.getElementById(id)};
 var API_URL='https://kcallens-scan.kgencianeo.workers.dev';
 var TURNSTILE_SITE_KEY='0x4AAAAAAGbYoyc5RCGU_Iq5';
+var theme='dark';
+try{theme=localStorage.getItem('kl-theme')==='light'?'light':'dark'}catch(error){}
+document.documentElement.dataset.theme=theme;
+var themeButton=document.getElementById('themeToggle');
+themeButton.textContent=theme==='dark'?'☀ Light':'☾ Dark';
+themeButton.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' mode');
+themeButton.title='Switch to '+(theme==='dark'?'light':'dark')+' mode';
 var DB_NAME='kcallens-local-history',DB_VERSION=2;
 var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',pendingBlob=null,logItems=[],goal=2000,db=null,photoUrls={today:[],history:[]};
 var profile=null,profileLoadError='',activityState={date:dateKey(),waterMl:0,waterGoal:2000,exercises:[]};
@@ -704,6 +743,14 @@ function showPage(history){
 }
 $('todayNav').onclick=function(){showPage(false)};
 $('historyNav').onclick=function(){showPage(true)};
+$('themeToggle').onclick=function(){
+  theme=theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=theme;
+  this.textContent=theme==='dark'?'☀ Light':'☾ Dark';
+  this.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' mode');
+  this.title='Switch to '+(theme==='dark'?'light':'dark')+' mode';
+  try{localStorage.setItem('kl-theme',theme)}catch(error){msg.textContent='Theme changed for this visit, but could not be saved in this browser.'}
+};
 $('historyDate').value=dateKey();$('historyDate').onchange=function(){loadHistory(this.value)};
 $('previousWeek').onclick=function(){var date=dateFromKey($('historyDate').value);date.setDate(date.getDate()-7);loadHistory(dateKey(date))};
 $('nextWeek').onclick=function(){var date=dateFromKey($('historyDate').value);date.setDate(date.getDate()+7);loadHistory(dateKey(date))};
