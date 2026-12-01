@@ -142,13 +142,13 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 var $=function(i){return document.getElementById(i)};
 var API_URL='https://kcallens-scan.kgencianeo.workers.dev';
 var TURNSTILE_SITE_KEY='0x4AAAAAAGbYoyc5RCGU_Iq5';
-var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',logItems=[],goal=2000;
+var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',pendingBlob=null,logItems=[],goal=2000;
 try{logItems=JSON.parse(localStorage.getItem('kl-log')||'[]');goal=+localStorage.getItem('kl-goal')||2000}catch(e){}
 $('goal').value=goal;
 
 window.kcalLensTurnstileReady=function(){
   if(!window.turnstile||TURNSTILE_SITE_KEY.indexOf('REPLACE_')===0)return;
-  window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',callback:function(token){turnstileToken=token},'expired-callback':function(){turnstileToken=''},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
+  window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',appearance:'always',callback:function(token){turnstileToken=token;msg.textContent='';if(pendingBlob){var blob=pendingBlob;pendingBlob=null;analyze(blob)}},'expired-callback':function(){turnstileToken='';msg.textContent='Security check expired. Complete it again before scanning.'},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
 };
 
 function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b}
@@ -181,7 +181,7 @@ $('file').onchange=function(e){
 
 function analyze(blob){
   res.className='res';res.textContent='';
-  if(!turnstileToken){msg.textContent='Complete the security check before scanning.';return}
+  if(!turnstileToken){pendingBlob=blob;msg.textContent='Complete the security check below. Your photo will scan automatically.';return}
   setBusy(true);msg.textContent='Identifying foods and checking USDA nutrition…';
   var reader=new FileReader();
   reader.onerror=function(){setBusy(false);msg.textContent='Could not read that photo. Please try another image.'};
