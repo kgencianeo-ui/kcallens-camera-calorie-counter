@@ -291,7 +291,8 @@ html[data-theme="light"] .week-day[aria-pressed="true"] b{color:var(--acc-ink)}
     <div class="row">
       <button class="btn" id="cam">Start camera</button>
       <button class="btn" id="snap" hidden>Scan this meal</button>
-      <label class="btn alt" style="cursor:pointer">Upload photo<input type="file" id="file" accept="image/*" capture="environment" hidden></label>
+      <button class="btn alt" id="uploadPhoto" type="button">Choose photo</button>
+      <input type="file" id="file" accept="image/*" hidden>
       <button class="btn" id="scanPhoto" hidden>Scan photo</button>
     </div>
     <div id="turnstile" aria-label="Security verification"></div>
@@ -766,6 +767,9 @@ $('cam').onclick=function(){
     $('snap').hidden=false;$('cam').textContent='Restart camera';msg.textContent='Frame your meal, then tap Scan this meal.';
   }).catch(function(){msg.textContent='Camera blocked. Allow access in your browser, or use Upload photo.'});
 };
+$('uploadPhoto').onclick=function(){
+  $('file').click();
+};
 $('snap').onclick=function(){
   if(!stream)return;
   var width=vid.videoWidth||640,height=vid.videoHeight||480,scale=Math.min(1,900/Math.max(width,height)),canvas=document.createElement('canvas');
@@ -777,15 +781,34 @@ $('scanPhoto').onclick=function(){
   var blob=pendingBlob;pendingBlob=null;$('scanPhoto').hidden=true;analyze(blob);
 };
 $('file').onchange=function(event){
-  var file=event.target.files[0];if(!file)return;stopCam();$('snap').hidden=true;
-  if(!file.type||file.type.indexOf('image/')!==0){msg.textContent='Choose a photo file to scan.';event.target.value='';return}
-  var image=new Image();image.onerror=function(){msg.textContent='Could not open that image. Choose a different photo.';URL.revokeObjectURL(image.src)};
-  image.onload=function(){
-    var scale=Math.min(1,900/Math.max(image.width,image.height)),canvas=document.createElement('canvas');
-    canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-    URL.revokeObjectURL(image.src);canvas.toBlob(function(blob){if(!blob){msg.textContent='Could not prepare that image. Try another photo.';return}showImg(blob);pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85);
-  };
-  image.src=URL.createObjectURL(file);event.target.value='';
+  var input=event.target,file=input.files&&input.files[0];
+  if(!file)return;
+  input.value='';
+  stopCam();$('snap').hidden=true;msg.textContent='Preparing your photo…';
+  if(!file.type||file.type.indexOf('image/')!==0){msg.textContent='Choose an image from your photos or camera.';return}
+  function prepareImage(source,width,height){
+    if(!width||!height){msg.textContent='This photo format could not be opened. Try a JPEG or PNG image.';return}
+    var scale=Math.min(1,1280/Math.max(width,height)),canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+    var context=canvas.getContext('2d');
+    if(!context){msg.textContent='This browser could not prepare the photo. Try a JPEG or PNG image.';return}
+    context.drawImage(source,0,0,canvas.width,canvas.height);
+    canvas.toBlob(function(blob){
+      if(!blob){msg.textContent='Could not prepare that photo. Try a JPEG or PNG image.';return}
+      showImg(blob);pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.';
+    },'image/jpeg',.78);
+  }
+  if(typeof createImageBitmap==='function'){
+    createImageBitmap(file).then(function(bitmap){
+      prepareImage(bitmap,bitmap.width,bitmap.height);bitmap.close();
+    }).catch(function(){loadWithImageElement(file)});
+  }else loadWithImageElement(file);
+  function loadWithImageElement(selectedFile){
+    var image=new Image(),url=URL.createObjectURL(selectedFile);
+    image.onerror=function(){URL.revokeObjectURL(url);msg.textContent='This photo format could not be opened. Try a JPEG or PNG image.'};
+    image.onload=function(){prepareImage(image,image.naturalWidth,image.naturalHeight);URL.revokeObjectURL(url)};
+    image.src=url;
+  }
 };
 
 function analyze(blob){
