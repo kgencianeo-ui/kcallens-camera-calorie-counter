@@ -1,6 +1,6 @@
 const SITE_ORIGIN = "https://kgencianeo-ui.github.io";
 const TURNSTILE_HOSTNAME = "kgencianeo-ui.github.io";
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const MAX_IMAGE_BASE64_LENGTH = 2_800_000;
 const USDA_DEMO_KEY = "DEMO_KEY";
 
