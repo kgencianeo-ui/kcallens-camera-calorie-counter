@@ -216,7 +216,8 @@ function renderRes(note){
   res.textContent='';
   if(!last.length){msg.textContent=note||'No food detected. Try again.';return}
   var complete=last.every(function(i){return i.kcal!==null}),sum=last.reduce(function(a,i){return a+(i.kcal||0)},0);
-  msg.textContent=(complete?'USDA-based estimate: '+sum+' kcal':'Some foods had no USDA match; totals are incomplete.')+(note?' · '+note:'');
+  if(complete){logItems=logItems.concat(last);save();draw()}
+  msg.textContent=(complete?'Added to today’s intake · USDA-based estimate: '+sum+' kcal':'Some foods had no USDA match; totals are incomplete.')+(note?' · '+note:'');
   last.forEach(function(i){
     var d=document.createElement('div');d.className='it';
     var b=document.createElement('b');b.textContent=i.name;
@@ -224,11 +225,11 @@ function renderRes(note){
     var k=document.createElement('div');k.className='k';k.textContent=i.kcal===null?'—':i.kcal;
     d.appendChild(b);d.appendChild(k);d.appendChild(s);res.appendChild(d);
   });
-  var add=document.createElement('button');add.className='btn';add.textContent='Add to today’s log';
-  add.disabled=!complete;
-  add.onclick=function(){logItems=logItems.concat(last);save();last=null;res.className='res';res.textContent='';msg.textContent='Added.';draw();$('log').scrollIntoView()};
-  if(!complete){var warning=document.createElement('p');warning.className='privacy';warning.textContent='Try a clearer photo or a simpler dish so every food can be matched before logging.';res.appendChild(warning)}
-  var row=document.createElement('div');row.className='row';row.appendChild(add);res.appendChild(row);
+  if(!complete){
+    var warning=document.createElement('p');warning.className='privacy';warning.textContent='Try a clearer photo or a simpler dish so every food can be matched before logging.';res.appendChild(warning);
+    var add=document.createElement('button');add.className='btn';add.textContent='Add to today’s log';add.disabled=true;
+    var row=document.createElement('div');row.className='row';row.appendChild(add);res.appendChild(row);
+  }
   res.className='res on';
 }
 function save(){try{localStorage.setItem('kl-log',JSON.stringify(logItems));localStorage.setItem('kl-goal',goal)}catch(e){}}
