@@ -119,6 +119,20 @@ section h2{font-size:28px;margin-bottom:16px}
 .finish-card .btn{width:100%}
 .history-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px}
 .history-tools input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.week-picker{margin:12px 0 20px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.week-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.week-heading strong{font-size:14px}
+.week-controls{display:flex;gap:6px}
+.week-controls button{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#ffffff08;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week-day{position:relative;display:grid;justify-items:center;gap:4px;padding:9px 2px 11px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--dim);font:inherit;cursor:pointer}
+.week-day span{font-size:11px;font-weight:700}
+.week-day b{font-size:16px;color:var(--ink)}
+.week-day[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.week-day[aria-pressed="true"] b{color:var(--acc-ink)}
+.week-day.has-meals:after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.week-day[aria-pressed="true"].has-meals:after{background:var(--acc-ink)}
+.week-day:focus-visible,.week-controls button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .history-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .history-summary strong{font-size:24px;color:var(--acc)}
 .history-status{font-size:13px;color:var(--dim)}
@@ -130,7 +144,7 @@ section h2{font-size:28px;margin-bottom:16px}
 .steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 .steps h3{font-size:18px}
 details{border-color:var(--line)}
-@media(max-width:600px){.wrap{padding:0 14px}.hero{padding-top:12px}.log{grid-template-columns:1fr}.ringbox{margin:0 auto 8px}.macros{justify-content:center}.meal-card{grid-template-columns:60px 1fr auto;gap:9px;padding:10px}.meal-photo{width:60px;height:60px}.meal-kcal{font-size:16px}.steps{grid-template-columns:1fr}.history-tools{align-items:flex-start;flex-direction:column}.history-tools input{width:100%}}
+@media(max-width:600px){.wrap{padding:0 14px}.hero{padding-top:12px}.log{grid-template-columns:1fr}.ringbox{margin:0 auto 8px}.macros{justify-content:center}.meal-card{grid-template-columns:60px 1fr auto;gap:9px;padding:10px}.meal-photo{width:60px;height:60px}.meal-kcal{font-size:16px}.steps{grid-template-columns:1fr}.history-tools{align-items:flex-start;flex-direction:column}.history-tools input{width:100%}.week-picker{padding:10px}.week-days{gap:2px}.week-day{padding:8px 0 10px}.week-day span{font-size:10px}}
 </style>
 </head>
 <body>
@@ -208,6 +222,17 @@ details{border-color:var(--line)}
       <label for="historyDate">Choose a date</label>
       <input id="historyDate" type="date">
     </div>
+    <div class="week-picker" aria-label="Choose a day">
+      <div class="week-heading">
+        <strong id="weekLabel"></strong>
+        <div class="week-controls">
+          <button id="previousWeek" type="button" aria-label="Previous week">‹</button>
+          <button id="currentWeek" type="button">This week</button>
+          <button id="nextWeek" type="button" aria-label="Next week">›</button>
+        </div>
+      </div>
+      <div id="weekDays" class="week-days" role="group" aria-label="Days of the week"></div>
+    </div>
     <div id="historySummary" class="history-summary" hidden>
       <div><div class="history-status" id="historyStatus"></div><strong id="historyCalories">0 kcal</strong></div>
       <div class="macros" id="historyMacros"></div>
@@ -235,6 +260,34 @@ $('goal').value=goal;
 function dateKey(date){
   var d=date||new Date(),year=d.getFullYear(),month=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
   return year+'-'+month+'-'+day;
+}
+function dateFromKey(key){
+  var parts=key.split('-');
+  return new Date(+parts[0],+parts[1]-1,+parts[2]);
+}
+function weekStart(date){
+  var start=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  start.setDate(start.getDate()-(start.getDay()+6)%7);
+  return start;
+}
+function renderWeek(date,meals){
+  var start=weekStart(date),end=new Date(start);end.setDate(end.getDate()+6);
+  $('weekLabel').textContent=start.toLocaleDateString([], {month:'short',day:'numeric'})+' – '+end.toLocaleDateString([], {month:'short',day:'numeric'});
+  var counts={};
+  meals.forEach(function(meal){counts[meal.date]=(counts[meal.date]||0)+1});
+  var days=$('weekDays');days.textContent='';
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(name,index){
+    var day=new Date(start);day.setDate(start.getDate()+index);
+    var key=dateKey(day),button=document.createElement('button');
+    button.type='button';button.className='week-day'+(counts[key]?' has-meals':'');
+    button.setAttribute('aria-pressed',key===$('historyDate').value?'true':'false');
+    button.setAttribute('aria-label',day.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})+(counts[key]?' · '+counts[key]+' meals':''));
+    var weekday=document.createElement('span'),number=document.createElement('b');
+    weekday.textContent=name;number.textContent=day.getDate();
+    button.appendChild(weekday);button.appendChild(number);
+    button.onclick=function(){$('historyDate').value=key;loadHistory(key)};
+    days.appendChild(button);
+  });
 }
 function openDatabase(){
   return new Promise(function(resolve,reject){
@@ -433,8 +486,10 @@ function finishDay(){
 }
 function loadHistory(date){
   if(!date)return;
+  $('historyDate').value=date;
   Promise.all([getMeals(),getDay(date)]).then(function(results){
-    var meals=results[0].filter(function(meal){return meal.date===date}),day=results[1],sum=totals(meals);
+    var allMeals=results[0],meals=allMeals.filter(function(meal){return meal.date===date}),day=results[1],sum=totals(meals);
+    renderWeek(dateFromKey(date),allMeals);
     $('historySummary').hidden=false;$('historyCalories').textContent=Math.round(sum.kcal)+' kcal';
     $('historyStatus').textContent=day?'Day finished':'Daily total';
     $('historyMacros').textContent='P '+Math.round(sum.p)+'g · C '+Math.round(sum.c)+'g · F '+Math.round(sum.f)+'g';
@@ -449,6 +504,9 @@ function showPage(history){
 $('todayNav').onclick=function(){showPage(false)};
 $('historyNav').onclick=function(){showPage(true)};
 $('historyDate').value=dateKey();$('historyDate').onchange=function(){loadHistory(this.value)};
+$('previousWeek').onclick=function(){var date=dateFromKey($('historyDate').value);date.setDate(date.getDate()-7);loadHistory(dateKey(date))};
+$('nextWeek').onclick=function(){var date=dateFromKey($('historyDate').value);date.setDate(date.getDate()+7);loadHistory(dateKey(date))};
+$('currentWeek').onclick=function(){var today=dateKey();$('historyDate').value=today;loadHistory(today)};
 $('finishDay').onclick=finishDay;
 $('goal').onchange=function(){goal=Math.min(6000,Math.max(800,+this.value||2000));this.value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){msg.textContent='Could not save your calorie goal in this browser.'}draw()};
 dbReady.then(function(){
