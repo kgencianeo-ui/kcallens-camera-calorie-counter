@@ -43,6 +43,7 @@ nav a:hover{color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 #msg{margin-top:10px;color:var(--dim);font-size:15px;min-height:1.4em}
+.privacy{margin:8px 0 0;color:var(--dim);font-size:13px}
 .res{margin-top:12px;display:none}
 .res.on{display:block}
 .it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
@@ -82,7 +83,7 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 <div class="hero">
   <div>
     <h1>Point your camera at your meal. Get the calories.</h1>
-    <p>KcalLens looks at your plate, names each food, estimates the portion and adds it all up. No searching databases, no typing grams.</p>
+    <p>KcalLens looks at your plate, identifies each food, estimates the portion and checks nutrition data online. No manual database search or typing grams.</p>
   </div>
   <div class="scan" id="scan">
     <div class="view" id="view">
@@ -96,7 +97,9 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
       <button class="btn" id="snap" hidden>Scan this meal</button>
       <label class="btn alt" style="cursor:pointer">Upload photo<input type="file" id="file" accept="image/*" hidden></label>
     </div>
+    <div id="turnstile" aria-label="Security verification"></div>
     <div id="msg" role="status" aria-live="polite"></div>
+    <p class="privacy">When configured, meal photos are sent to Gemini for analysis; detected foods are matched against USDA nutrition data. The app does not save your photo.</p>
     <div class="res" id="res"></div>
   </div>
 </div>
@@ -120,7 +123,7 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
   <h2>How it works</h2>
   <ol class="steps">
     <li><h3>Frame your plate</h3><p>Open the camera over your meal, or upload a photo you already took.</p></li>
-    <li><h3>Scan</h3><p>The AI identifies each food and estimates portion size, calories, protein, carbs and fat.</p></li>
+    <li><h3>Scan</h3><p>AI identifies foods and estimates portions; nutrition values are matched against USDA data.</p></li>
     <li><h3>Log it</h3><p>Add the result to today’s intake and watch the ring fill toward your goal.</p></li>
   </ol>
 </section>
@@ -128,7 +131,7 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 <section id="faq">
   <h2>Questions</h2>
   <details><summary>How accurate is it?</summary><p>Estimates from a photo are typically within 10–30% of the true value. Hidden ingredients like oil and sauces are the hardest to see. Treat results as a guide and edit your goal to match.</p></details>
-  <details><summary>Where is my data stored?</summary><p>Your daily log stays in this browser only. Photos are sent for analysis when you scan and are not saved by this page.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Your daily log stays in this browser only. When you scan, the photo is sent to Google Gemini for food identification. Food names are searched in USDA FoodData Central for nutrition values. This page does not save your photo; review the providers’ privacy terms before scanning.</p></details>
   <details><summary>The camera won’t start.</summary><p>Allow camera access in your browser. If it is still blocked, use Upload photo, which opens your phone’s camera or gallery.</p></details>
 </section>
 <footer>KcalLens gives general estimates, not medical or dietary advice.</footer>
@@ -137,13 +140,18 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,sample=null,last=null,logItems=[],goal=2000;
+var API_URL='https://REPLACE_WITH_CLOUDFLARE_WORKER.workers.dev';
+var TURNSTILE_SITE_KEY='REPLACE_WITH_TURNSTILE_SITE_KEY';
+var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',logItems=[],goal=2000;
 try{logItems=JSON.parse(localStorage.getItem('kl-log')||'[]');goal=+localStorage.getItem('kl-goal')||2000}catch(e){}
 $('goal').value=goal;
 
-if(window.claude&&claude.use){claude.use('sample').then(function(s){sample=s;if(!s)msg.textContent='AI scanning is available when this page is opened in Claude.'}).catch(function(){})}
+window.kcalLensTurnstileReady=function(){
+  if(!window.turnstile||TURNSTILE_SITE_KEY.indexOf('REPLACE_')===0)return;
+  window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',callback:function(token){turnstileToken=token},'expired-callback':function(){turnstileToken=''},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
+};
 
-function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b}
+function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b}
 function showImg(blob){shot.src=URL.createObjectURL(blob);shot.hidden=false;vid.hidden=true;ph.hidden=true}
 function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
 
@@ -158,42 +166,64 @@ $('snap').onclick=function(){
   if(!stream)return;
   var w=vid.videoWidth||640,h=vid.videoHeight||480,k=Math.min(1,900/Math.max(w,h)),c=document.createElement('canvas');
   c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(vid,0,0,c.width,c.height);
-  c.toBlob(function(b){showImg(b);stopCam();$('snap').hidden=true;analyze(b)},'image/jpeg',.85);
+  c.toBlob(function(b){stopCam();$('snap').hidden=true;if(!b){msg.textContent='Could not capture that frame. Try again.';return}showImg(b);analyze(b)},'image/jpeg',.85);
 };
 $('file').onchange=function(e){
   var f=e.target.files[0];if(!f)return;stopCam();$('snap').hidden=true;
-  var img=new Image();img.onload=function(){
+  var img=new Image();img.onerror=function(){msg.textContent='Could not open that image. Choose a different photo.';URL.revokeObjectURL(img.src)};
+  img.onload=function(){
     var k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');
     c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    c.toBlob(function(b){showImg(b);analyze(b)},'image/jpeg',.85)};
+    URL.revokeObjectURL(img.src);c.toBlob(function(b){if(!b){msg.textContent='Could not prepare that image. Try another photo.';return}showImg(b);analyze(b)},'image/jpeg',.85)};
   img.src=URL.createObjectURL(f);
+  e.target.value='';
 };
 
 function analyze(blob){
   res.className='res';res.textContent='';
-  if(!sample){msg.textContent='AI scanning is available when this page is opened in Claude.';return}
-  setBusy(true);msg.textContent='Scanning your meal…';
-  var p='You are a nutrition estimator. Look at this photo of food. List every distinct food or drink visible with an estimated portion and nutrition for that portion. Respond with ONLY JSON, no markdown: {"items":[{"name":string,"portion":string,"kcal":number,"protein":number,"carbs":number,"fat":number}],"note":string}. Grams for macros. If there is no food in the photo, return {"items":[],"note":"No food detected"}.';
-  sample(p,{images:[blob],cache:false}).then(function(r){
-    var t=(r.text||'').replace(/```json|```/g,'').trim(),d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-    last=(d.items||[]).map(function(i){return{name:String(i.name||'Food'),portion:String(i.portion||''),kcal:Math.round(+i.kcal||0),p:Math.round(+i.protein||0),c:Math.round(+i.carbs||0),f:Math.round(+i.fat||0)}});
-    renderRes(d.note);
-  }).catch(function(e){msg.textContent=e&&e.code==='rate_limited'?'Too many scans. Wait a moment and try again.':'Could not read that photo. Try better light or a closer shot.'}).finally(function(){setBusy(false)});
+  if(API_URL.indexOf('REPLACE_')!==-1){msg.textContent='Online scanning is not configured yet. The app needs its secure scan service.';return}
+  if(!turnstileToken){msg.textContent='Complete the security check before scanning.';return}
+  setBusy(true);msg.textContent='Identifying foods and checking USDA nutrition…';
+  var reader=new FileReader();
+  reader.onerror=function(){setBusy(false);msg.textContent='Could not read that photo. Please try another image.'};
+  reader.onload=function(){
+    var data=String(reader.result||'').split(',')[1];
+    if(!data){setBusy(false);msg.textContent='Could not prepare that photo for scanning.';return}
+    fetch(API_URL.replace(/\/$/,'')+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:data,mimeType:'image/jpeg',turnstileToken:turnstileToken})})
+      .then(function(response){return response.json().catch(function(){throw new Error('The scan service returned an unreadable response.')}).then(function(body){if(!response.ok)throw new Error(body.error||'Scan failed with status '+response.status+'.');return body})})
+      .then(function(data){
+        if(!Array.isArray(data.items))throw new Error('The scan service returned an invalid result.');
+        last=data.items.map(function(i){
+          if(!i||typeof i.name!=='string')throw new Error('The scan service returned an invalid food item.');
+          var nutrition=i.nutrition;
+          if(!nutrition)return{name:i.name,portion:String(i.portion||''),kcal:null,p:null,c:null,f:null};
+          var vals=[nutrition.kcal,nutrition.protein,nutrition.carbs,nutrition.fat].map(Number);
+          if(vals.some(function(n){return !Number.isFinite(n)||n<0}))throw new Error('The nutrition lookup returned invalid values.');
+          return{name:i.name,portion:String(i.portion||''),kcal:Math.round(vals[0]),p:Math.round(vals[1]),c:Math.round(vals[2]),f:Math.round(vals[3])};
+        });
+        renderRes(data.note);
+      })
+      .catch(function(e){msg.textContent=e.message||'The scan could not be completed. Please try again.'})
+      .finally(function(){turnstileToken='';setBusy(false);if(window.turnstile&&window.kcalLensWidget)window.turnstile.reset(window.kcalLensWidget)});
+  };
+  reader.readAsDataURL(blob);
 }
 function renderRes(note){
   res.textContent='';
   if(!last.length){msg.textContent=note||'No food detected. Try again.';return}
-  var sum=last.reduce(function(a,i){return a+i.kcal},0);
-  msg.textContent='Estimated total: '+sum+' kcal'+(note?' · '+note:'');
+  var complete=last.every(function(i){return i.kcal!==null}),sum=last.reduce(function(a,i){return a+(i.kcal||0)},0);
+  msg.textContent=(complete?'USDA-based estimate: '+sum+' kcal':'Some foods had no USDA match; totals are incomplete.')+(note?' · '+note:'');
   last.forEach(function(i){
     var d=document.createElement('div');d.className='it';
     var b=document.createElement('b');b.textContent=i.name;
-    var s=document.createElement('span');s.textContent=i.portion+' · P '+i.p+'g · C '+i.c+'g · F '+i.f+'g';
-    var k=document.createElement('div');k.className='k';k.textContent=i.kcal;
+    var s=document.createElement('span');s.textContent=i.portion+(i.kcal===null?' · No USDA nutrition match':' · P '+i.p+'g · C '+i.c+'g · F '+i.f+'g');
+    var k=document.createElement('div');k.className='k';k.textContent=i.kcal===null?'—':i.kcal;
     d.appendChild(b);d.appendChild(k);d.appendChild(s);res.appendChild(d);
   });
   var add=document.createElement('button');add.className='btn';add.textContent='Add to today’s log';
+  add.disabled=!complete;
   add.onclick=function(){logItems=logItems.concat(last);save();last=null;res.className='res';res.textContent='';msg.textContent='Added.';draw();$('log').scrollIntoView()};
+  if(!complete){var warning=document.createElement('p');warning.className='privacy';warning.textContent='Try a clearer photo or a simpler dish so every food can be matched before logging.';res.appendChild(warning)}
   var row=document.createElement('div');row.className='row';row.appendChild(add);res.appendChild(row);
   res.className='res on';
 }
@@ -218,5 +248,6 @@ $('goal').onchange=function(){goal=Math.max(800,+this.value||2000);this.value=go
 draw();
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kcalLensTurnstileReady&render=explicit" async defer></script>
 </body>
 </html>
