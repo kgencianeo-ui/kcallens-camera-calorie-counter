@@ -140,8 +140,8 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var API_URL='https://REPLACE_WITH_CLOUDFLARE_WORKER.workers.dev';
-var TURNSTILE_SITE_KEY='REPLACE_WITH_TURNSTILE_SITE_KEY';
+var API_URL='https://kcallens-scan.kgencianeo.workers.dev';
+var TURNSTILE_SITE_KEY='0x4AAAAAAGbYoyc5RCGU_Iq5';
 var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',logItems=[],goal=2000;
 try{logItems=JSON.parse(localStorage.getItem('kl-log')||'[]');goal=+localStorage.getItem('kl-goal')||2000}catch(e){}
 $('goal').value=goal;
@@ -181,7 +181,6 @@ $('file').onchange=function(e){
 
 function analyze(blob){
   res.className='res';res.textContent='';
-  if(API_URL.indexOf('REPLACE_')!==-1){msg.textContent='Online scanning is not configured yet. The app needs its secure scan service.';return}
   if(!turnstileToken){msg.textContent='Complete the security check before scanning.';return}
   setBusy(true);msg.textContent='Identifying foods and checking USDA nutrition…';
   var reader=new FileReader();
