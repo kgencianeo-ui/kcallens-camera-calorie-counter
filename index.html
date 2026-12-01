@@ -96,6 +96,7 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
       <button class="btn" id="cam">Start camera</button>
       <button class="btn" id="snap" hidden>Scan this meal</button>
       <label class="btn alt" style="cursor:pointer">Upload photo<input type="file" id="file" accept="image/*" hidden></label>
+      <button class="btn" id="scanPhoto" hidden>Scan photo</button>
     </div>
     <div id="turnstile" aria-label="Security verification"></div>
     <div id="msg" role="status" aria-live="polite"></div>
@@ -148,10 +149,10 @@ $('goal').value=goal;
 
 window.kcalLensTurnstileReady=function(){
   if(!window.turnstile||TURNSTILE_SITE_KEY.indexOf('REPLACE_')===0)return;
-  window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',appearance:'always',callback:function(token){turnstileToken=token;msg.textContent='';if(pendingBlob){var blob=pendingBlob;pendingBlob=null;analyze(blob)}},'expired-callback':function(){turnstileToken='';msg.textContent='Security check expired. Complete it again before scanning.'},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
+  window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',appearance:'always',callback:function(token){turnstileToken=token;msg.textContent=pendingBlob?'Security check complete. Tap Scan photo when you are ready.':''},'expired-callback':function(){turnstileToken='';msg.textContent='Security check expired. Complete it again before scanning.'},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
 };
 
-function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b}
+function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b;$('scanPhoto').disabled=b}
 function showImg(blob){shot.src=URL.createObjectURL(blob);shot.hidden=false;vid.hidden=true;ph.hidden=true}
 function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
 
@@ -166,7 +167,11 @@ $('snap').onclick=function(){
   if(!stream)return;
   var w=vid.videoWidth||640,h=vid.videoHeight||480,k=Math.min(1,900/Math.max(w,h)),c=document.createElement('canvas');
   c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(vid,0,0,c.width,c.height);
-  c.toBlob(function(b){stopCam();$('snap').hidden=true;if(!b){msg.textContent='Could not capture that frame. Try again.';return}showImg(b);analyze(b)},'image/jpeg',.85);
+  c.toBlob(function(b){stopCam();$('snap').hidden=true;if(!b){msg.textContent='Could not capture that frame. Try again.';return}showImg(b);pendingBlob=b;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85);
+};
+$('scanPhoto').onclick=function(){
+  if(!pendingBlob)return;
+  var blob=pendingBlob;pendingBlob=null;$('scanPhoto').hidden=true;analyze(blob);
 };
 $('file').onchange=function(e){
   var f=e.target.files[0];if(!f)return;stopCam();$('snap').hidden=true;
@@ -174,14 +179,14 @@ $('file').onchange=function(e){
   img.onload=function(){
     var k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');
     c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(img.src);c.toBlob(function(b){if(!b){msg.textContent='Could not prepare that image. Try another photo.';return}showImg(b);analyze(b)},'image/jpeg',.85)};
+    URL.revokeObjectURL(img.src);c.toBlob(function(b){if(!b){msg.textContent='Could not prepare that image. Try another photo.';return}showImg(b);pendingBlob=b;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85)};
   img.src=URL.createObjectURL(f);
   e.target.value='';
 };
 
 function analyze(blob){
   res.className='res';res.textContent='';
-  if(!turnstileToken){pendingBlob=blob;msg.textContent='Complete the security check below. Your photo will scan automatically.';return}
+  if(!turnstileToken){pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='Complete the security check below, then tap Scan photo.';return}
   setBusy(true);msg.textContent='Identifying foods and checking USDA nutrition…';
   var reader=new FileReader();
   reader.onerror=function(){setBusy(false);msg.textContent='Could not read that photo. Please try another image.'};
