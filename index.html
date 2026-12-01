@@ -7,10 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f6f1;--card:#fff;--ink:#12261e;--dim:#5a6f65;--line:#d3dfd6;--acc:#ff5a1f;--acc-ink:#fff;--teal:#0f8f7a;--cam:#12261e;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16271f;--ink:#e8f3ec;--dim:#93aa9d;--line:#27403a;--acc:#ff7a45;--acc-ink:#1a0b03;--teal:#3fd0b6;--cam:#050b08;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a15;--card:#16271f;--ink:#e8f3ec;--dim:#93aa9d;--line:#27403a;--acc:#ff7a45;--acc-ink:#1a0b03;--teal:#3fd0b6;--cam:#050b08}
+:root{--bg:#080d0a;--card:#111914;--ink:#f2f8f3;--dim:#93a49a;--line:#25342b;--acc:#b9ff39;--acc-ink:#11190b;--teal:#b9ff39;--cam:#050805;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}
@@ -74,12 +72,72 @@ summary{cursor:pointer;font-weight:700}
 details p{color:var(--dim);margin:8px 0 0}
 footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 @media (max-width:820px){.hero,.log,.steps{grid-template-columns:1fr}nav{display:none}}
+:root{--bg:#080d0a;--card:#111914;--ink:#f2f8f3;--dim:#93a49a;--line:#25342b;--acc:#b9ff39;--acc-ink:#11190b;--teal:#b9ff39;--cam:#050805;color-scheme:dark}
+body{font-size:16px;background:radial-gradient(ellipse at 50% -20%,#1d2b1d 0%,var(--bg) 55%);padding-bottom:100px}
+.wrap{max-width:760px;padding:0 18px}
+header{padding:20px 0 14px}
+.logo{font-size:20px;letter-spacing:.02em}
+.logo i{border-color:var(--acc);box-shadow:0 0 16px #b9ff3940}
+header nav a{font-size:14px}
+.hero{display:block;padding:18px 0 28px}
+.hero h1{font-size:clamp(34px,8vw,52px);letter-spacing:-.04em}
+.hero p{font-size:15px;margin-top:10px;color:var(--dim)}
+.scan,.ringbox,.history-summary,.finish-card{background:linear-gradient(145deg,#151f18,#0f1611);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 16px 50px #0005}
+.view{aspect-ratio:16/10;border-radius:18px}
+.row{gap:10px}
+.btn{border-radius:14px;padding:12px 16px}
+.btn.alt{background:#ffffff08}
+.btn.primary{background:var(--acc);color:var(--acc-ink)}
+.scan .row .btn{flex:1}
+.scan .row label.btn{display:inline-flex;align-items:center;justify-content:center}
+#turnstile{margin-top:12px}
+#msg{min-height:1.2em}
+.privacy{line-height:1.45}
+section{padding:30px 0;border:0}
+section h2{font-size:28px;margin-bottom:16px}
+.log{grid-template-columns:190px 1fr;gap:18px;align-items:center}
+.ringbox{width:190px;height:190px;padding:0;display:grid;place-items:center}
+.ringbox svg{width:180px;height:180px}
+.ringbox .c b{font-size:40px;color:var(--acc)}
+.ringbox .c span{font-size:12px}
+.goal{font-size:13px;margin:0 0 12px}
+.goal input{width:86px;background:#0b100d;border-color:var(--line)}
+.macros{gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:0}
+.timeline{position:relative;margin:20px 0 0;padding-left:22px}
+.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#34443a}
+.meal-card{position:relative;display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.meal-card:before{content:"";position:absolute;left:-21px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px #b9ff3970}
+.meal-photo{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#070a08}
+.meal-time{font-size:12px;color:var(--acc);font-weight:700}
+.meal-name{font-weight:700;line-height:1.25;margin:3px 0}
+.meal-meta{font-size:12px;color:var(--dim)}
+.meal-kcal{font-weight:800;font-size:18px;white-space:nowrap}
+.meal-remove{grid-column:2/4;justify-self:start;padding:2px 0;background:none;border:0;color:var(--dim);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+.empty{padding:16px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.finish-card{margin-top:18px}
+.finish-card p{color:var(--dim);font-size:14px;margin:4px 0 12px}
+.finish-card .btn{width:100%}
+.history-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px}
+.history-tools input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.history-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.history-summary strong{font-size:24px;color:var(--acc)}
+.history-status{font-size:13px;color:var(--dim)}
+.history-page[hidden],.today-page[hidden]{display:none}
+.bottom-nav{position:fixed;z-index:10;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100% - 28px));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#121a15ee;border:1px solid #ffffff18;border-radius:20px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(16px)}
+.bottom-nav button{border:0;border-radius:14px;padding:10px;background:transparent;color:var(--dim);font:inherit;font-weight:700;cursor:pointer}
+.bottom-nav button[aria-current="page"]{background:var(--acc);color:var(--acc-ink)}
+.steps{gap:16px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.steps h3{font-size:18px}
+details{border-color:var(--line)}
+@media(max-width:600px){.wrap{padding:0 14px}.hero{padding-top:12px}.log{grid-template-columns:1fr}.ringbox{margin:0 auto 8px}.macros{justify-content:center}.meal-card{grid-template-columns:60px 1fr auto;gap:9px;padding:10px}.meal-photo{width:60px;height:60px}.meal-kcal{font-size:16px}.steps{grid-template-columns:1fr}.history-tools{align-items:flex-start;flex-direction:column}.history-tools input{width:100%}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="logo"><i></i>KcalLens</div><nav><a href="#log">Daily log</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav></header>
 
+<main id="todayPage" class="today-page">
 <div class="hero">
   <div>
     <h1>Point your camera at your meal. Get the calories.</h1>
@@ -95,12 +153,12 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
     <div class="row">
       <button class="btn" id="cam">Start camera</button>
       <button class="btn" id="snap" hidden>Scan this meal</button>
-      <label class="btn alt" style="cursor:pointer">Upload photo<input type="file" id="file" accept="image/*" hidden></label>
+      <label class="btn alt" style="cursor:pointer">Upload photo<input type="file" id="file" accept="image/*" capture="environment" hidden></label>
       <button class="btn" id="scanPhoto" hidden>Scan photo</button>
     </div>
     <div id="turnstile" aria-label="Security verification"></div>
     <div id="msg" role="status" aria-live="polite"></div>
-    <p class="privacy">When configured, meal photos are sent to Gemini for analysis; detected foods are matched against USDA nutrition data. The app does not save your photo.</p>
+    <p class="privacy">Photos are sent to Gemini for analysis. Scanned meals and photos are saved only in this browser for your history; they are not synced to the cloud.</p>
     <div class="res" id="res"></div>
   </div>
 </div>
@@ -115,8 +173,14 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
     <div>
       <div class="goal"><label for="goal">Daily goal</label><input id="goal" type="number" min="800" max="6000" step="50" value="2000"> kcal</div>
       <div class="macros" id="mac"></div>
-      <div id="list"></div>
     </div>
+  </div>
+  <div class="timeline" id="list" aria-live="polite"></div>
+  <div class="finish-card">
+    <h3>Finish your day</h3>
+    <p>Save today’s calorie and macro summary with your meal photos in this browser.</p>
+    <button class="btn primary" id="finishDay" type="button">Finish Day</button>
+    <div id="finishStatus" class="history-status" role="status" aria-live="polite"></div>
   </div>
 </section>
 
@@ -125,36 +189,124 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
   <ol class="steps">
     <li><h3>Frame your plate</h3><p>Open the camera over your meal, or upload a photo you already took.</p></li>
     <li><h3>Scan</h3><p>AI identifies foods and estimates portions; nutrition values are matched against USDA data.</p></li>
-    <li><h3>Log it</h3><p>Add the result to today’s intake and watch the ring fill toward your goal.</p></li>
+    <li><h3>Log it</h3><p>Scanned meals update today’s intake automatically. Finish the day to save its summary.</p></li>
   </ol>
 </section>
 
 <section id="faq">
   <h2>Questions</h2>
   <details><summary>How accurate is it?</summary><p>Estimates from a photo are typically within 10–30% of the true value. Hidden ingredients like oil and sauces are the hardest to see. Treat results as a guide and edit your goal to match.</p></details>
-  <details><summary>Where is my data stored?</summary><p>Your daily log stays in this browser only. When you scan, the photo is sent to Google Gemini for food identification. Food names are searched in USDA FoodData Central for nutrition values. This page does not save your photo; review the providers’ privacy terms before scanning.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Your meals, photos, and daily summaries stay in this browser’s IndexedDB. Photos are also sent to Google Gemini for food identification, and food names are searched in USDA FoodData Central for nutrition values. Data does not sync to other devices; clearing this browser’s site data removes local history. Review the providers’ privacy terms before scanning.</p></details>
   <details><summary>The camera won’t start.</summary><p>Allow camera access in your browser. If it is still blocked, use Upload photo, which opens your phone’s camera or gallery.</p></details>
 </section>
+</main>
+<main id="historyPage" class="history-page" hidden>
+  <section>
+    <h1>Meal history</h1>
+    <p class="privacy">Your saved meals and photos stay in this browser.</p>
+    <div class="history-tools">
+      <label for="historyDate">Choose a date</label>
+      <input id="historyDate" type="date">
+    </div>
+    <div id="historySummary" class="history-summary" hidden>
+      <div><div class="history-status" id="historyStatus"></div><strong id="historyCalories">0 kcal</strong></div>
+      <div class="macros" id="historyMacros"></div>
+    </div>
+    <div class="timeline" id="historyMeals"></div>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button id="todayNav" type="button" aria-current="page">Today</button>
+  <button id="historyNav" type="button">History</button>
+</nav>
 <footer>KcalLens gives general estimates, not medical or dietary advice.</footer>
 </div>
 
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
+var $=function(id){return document.getElementById(id)};
 var API_URL='https://kcallens-scan.kgencianeo.workers.dev';
 var TURNSTILE_SITE_KEY='0x4AAAAAAGbYoyc5RCGU_Iq5';
-var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',pendingBlob=null,logItems=[],goal=2000;
-try{logItems=JSON.parse(localStorage.getItem('kl-log')||'[]');goal=+localStorage.getItem('kl-goal')||2000}catch(e){}
+var DB_NAME='kcallens-local-history',DB_VERSION=1;
+var vid=$('vid'),shot=$('shot'),ph=$('ph'),msg=$('msg'),res=$('res'),view=$('view'),stream=null,last=null,turnstileToken='',pendingBlob=null,logItems=[],goal=2000,db=null,photoUrls={today:[],history:[]};
+try{goal=+localStorage.getItem('kl-goal')||2000}catch(e){}
 $('goal').value=goal;
+
+function dateKey(date){
+  var d=date||new Date(),year=d.getFullYear(),month=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+  return year+'-'+month+'-'+day;
+}
+function openDatabase(){
+  return new Promise(function(resolve,reject){
+    if(!window.indexedDB){reject(new Error('This browser does not support local photo history.'));return}
+    var request=indexedDB.open(DB_NAME,DB_VERSION);
+    request.onupgradeneeded=function(){
+      var database=request.result;
+      if(!database.objectStoreNames.contains('meals'))database.createObjectStore('meals',{keyPath:'id'});
+      if(!database.objectStoreNames.contains('days'))database.createObjectStore('days',{keyPath:'date'});
+    };
+    request.onsuccess=function(){resolve(request.result)};
+    request.onerror=function(){reject(request.error||new Error('Could not open local meal history.'))};
+    request.onblocked=function(){reject(new Error('Close other KcalLens tabs to finish updating local history.'))};
+  });
+}
+function transaction(storeNames,mode,action){
+  return (db?Promise.resolve(db):dbReady).then(function(database){
+    return new Promise(function(resolve,reject){
+      var tx=database.transaction(storeNames,mode),result;
+      try{result=action(tx)}catch(error){reject(error);return}
+      tx.oncomplete=function(){resolve(result)};
+      tx.onerror=function(){reject(tx.error||new Error('Could not save local meal history.'))};
+      tx.onabort=function(){reject(tx.error||new Error('Local meal history update was cancelled.'))};
+    });
+  });
+}
+function requestResult(request){
+  return new Promise(function(resolve,reject){
+    request.onsuccess=function(){resolve(request.result)};
+    request.onerror=function(){reject(request.error||new Error('Could not read local meal history.'))};
+  });
+}
+function getMeals(){
+  return dbReady.then(function(database){return requestResult(database.transaction('meals','readonly').objectStore('meals').getAll())});
+}
+function getDay(date){
+  return dbReady.then(function(database){return requestResult(database.transaction('days','readonly').objectStore('days').get(date))});
+}
+function writeMeal(meal){
+  return transaction('meals','readwrite',function(tx){tx.objectStore('meals').put(meal)});
+}
+function migrateLegacy(){
+  var legacy=[];
+  try{legacy=JSON.parse(localStorage.getItem('kl-log')||'[]')}catch(error){throw new Error('Your older saved log could not be read; it was left unchanged.')}
+  if(!Array.isArray(legacy)||!legacy.length)return Promise.resolve();
+  var today=dateKey(),database=db;
+  return requestResult(database.transaction('meals','readonly').objectStore('meals').getAll()).then(function(existing){
+    if(existing.some(function(meal){return meal.legacy}))return;
+    return transaction('meals','readwrite',function(tx){
+      var store=tx.objectStore('meals');
+      legacy.forEach(function(item,index){
+        if(!item||typeof item.name!=='string')return;
+        var hour=String(7+Math.floor(index/4)).padStart(2,'0'),minute=String((index%4)*15).padStart(2,'0');
+        var kcal=Number(item.kcal)||0,p=Number(item.p===undefined?item.protein:item.p)||0,c=Number(item.c===undefined?item.carbs:item.c)||0,f=Number(item.f===undefined?item.fat:item.f)||0;
+        store.put({id:'legacy-'+index,date:today,sortAt:today+'T'+hour+':'+minute+':00',time:hour+':'+minute,name:item.name,foods:[{name:item.name,portion:item.portion||'',kcal:kcal,p:p,c:c,f:f}],kcal:kcal,p:p,c:c,f:f,photo:null,legacy:true});
+      });
+    });
+  });
+}
+var dbReady=openDatabase().then(function(database){db=database;return migrateLegacy()}).then(function(){return db});
+function totals(meals){
+  return meals.reduce(function(sum,meal){sum.kcal+=Number(meal.kcal)||0;sum.p+=Number(meal.p)||0;sum.c+=Number(meal.c)||0;sum.f+=Number(meal.f)||0;return sum},{kcal:0,p:0,c:0,f:0});
+}
+function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b;$('scanPhoto').disabled=b}
+function showImg(blob){if(shot.src&&shot.src.indexOf('blob:')===0)URL.revokeObjectURL(shot.src);shot.src=URL.createObjectURL(blob);shot.hidden=false;vid.hidden=true;ph.hidden=true}
+function stopCam(){if(stream){stream.getTracks().forEach(function(track){track.stop()});stream=null}}
+function localTime(date){return date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 
 window.kcalLensTurnstileReady=function(){
   if(!window.turnstile||TURNSTILE_SITE_KEY.indexOf('REPLACE_')===0)return;
   window.kcalLensWidget=window.turnstile.render('#turnstile',{sitekey:TURNSTILE_SITE_KEY,action:'scan',appearance:'always',callback:function(token){turnstileToken=token;msg.textContent=pendingBlob?'Security check complete. Tap Scan photo when you are ready.':''},'expired-callback':function(){turnstileToken='';msg.textContent='Security check expired. Complete it again before scanning.'},'error-callback':function(){turnstileToken='';msg.textContent='Verification could not load. Refresh the page and try again.'}});
 };
-
-function setBusy(b){view.classList.toggle('busy',b);$('snap').disabled=b;$('cam').disabled=b;$('file').disabled=b;$('scanPhoto').disabled=b}
-function showImg(blob){shot.src=URL.createObjectURL(blob);shot.hidden=false;vid.hidden=true;ph.hidden=true}
-function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
 
 $('cam').onclick=function(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Camera not available here. Use Upload photo instead.';return}
@@ -165,23 +317,24 @@ $('cam').onclick=function(){
 };
 $('snap').onclick=function(){
   if(!stream)return;
-  var w=vid.videoWidth||640,h=vid.videoHeight||480,k=Math.min(1,900/Math.max(w,h)),c=document.createElement('canvas');
-  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(vid,0,0,c.width,c.height);
-  c.toBlob(function(b){stopCam();$('snap').hidden=true;if(!b){msg.textContent='Could not capture that frame. Try again.';return}showImg(b);pendingBlob=b;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85);
+  var width=vid.videoWidth||640,height=vid.videoHeight||480,scale=Math.min(1,900/Math.max(width,height)),canvas=document.createElement('canvas');
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);canvas.getContext('2d').drawImage(vid,0,0,canvas.width,canvas.height);
+  canvas.toBlob(function(blob){stopCam();$('snap').hidden=true;if(!blob){msg.textContent='Could not capture that frame. Try again.';return}showImg(blob);pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85);
 };
 $('scanPhoto').onclick=function(){
   if(!pendingBlob)return;
   var blob=pendingBlob;pendingBlob=null;$('scanPhoto').hidden=true;analyze(blob);
 };
-$('file').onchange=function(e){
-  var f=e.target.files[0];if(!f)return;stopCam();$('snap').hidden=true;
-  var img=new Image();img.onerror=function(){msg.textContent='Could not open that image. Choose a different photo.';URL.revokeObjectURL(img.src)};
-  img.onload=function(){
-    var k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');
-    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(img.src);c.toBlob(function(b){if(!b){msg.textContent='Could not prepare that image. Try another photo.';return}showImg(b);pendingBlob=b;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85)};
-  img.src=URL.createObjectURL(f);
-  e.target.value='';
+$('file').onchange=function(event){
+  var file=event.target.files[0];if(!file)return;stopCam();$('snap').hidden=true;
+  if(!file.type||file.type.indexOf('image/')!==0){msg.textContent='Choose a photo file to scan.';event.target.value='';return}
+  var image=new Image();image.onerror=function(){msg.textContent='Could not open that image. Choose a different photo.';URL.revokeObjectURL(image.src)};
+  image.onload=function(){
+    var scale=Math.min(1,900/Math.max(image.width,image.height)),canvas=document.createElement('canvas');
+    canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    URL.revokeObjectURL(image.src);canvas.toBlob(function(blob){if(!blob){msg.textContent='Could not prepare that image. Try another photo.';return}showImg(blob);pendingBlob=blob;$('scanPhoto').hidden=false;msg.textContent='Photo ready. Tap Scan photo when you are ready.'},'image/jpeg',.85);
+  };
+  image.src=URL.createObjectURL(file);event.target.value='';
 };
 
 function analyze(blob){
@@ -197,60 +350,110 @@ function analyze(blob){
       .then(function(response){return response.json().catch(function(){throw new Error('The scan service returned an unreadable response.')}).then(function(body){if(!response.ok)throw new Error(body.error||'Scan failed with status '+response.status+'.');return body})})
       .then(function(data){
         if(!Array.isArray(data.items))throw new Error('The scan service returned an invalid result.');
-        last=data.items.map(function(i){
-          if(!i||typeof i.name!=='string')throw new Error('The scan service returned an invalid food item.');
-          var nutrition=i.nutrition;
-          if(!nutrition)return{name:i.name,portion:String(i.portion||''),kcal:null,p:null,c:null,f:null};
-          var vals=[nutrition.kcal,nutrition.protein,nutrition.carbs,nutrition.fat].map(Number);
-          if(vals.some(function(n){return !Number.isFinite(n)||n<0}))throw new Error('The nutrition lookup returned invalid values.');
-          return{name:i.name,portion:String(i.portion||''),kcal:Math.round(vals[0]),p:Math.round(vals[1]),c:Math.round(vals[2]),f:Math.round(vals[3])};
+        last=data.items.map(function(item){
+          if(!item||typeof item.name!=='string')throw new Error('The scan service returned an invalid food item.');
+          var nutrition=item.nutrition;
+          if(!nutrition)return{name:item.name,portion:String(item.portion||''),kcal:null,p:null,c:null,f:null};
+          var values=[nutrition.kcal,nutrition.protein,nutrition.carbs,nutrition.fat].map(Number);
+          if(values.some(function(value){return !Number.isFinite(value)||value<0}))throw new Error('The nutrition lookup returned invalid values.');
+          return{name:item.name,portion:String(item.portion||''),kcal:Math.round(values[0]),p:Math.round(values[1]*10)/10,c:Math.round(values[2]*10)/10,f:Math.round(values[3]*10)/10};
         });
-        renderRes(data.note);
+        return renderRes(data.note,blob);
       })
-      .catch(function(e){msg.textContent=e.message||'The scan could not be completed. Please try again.'})
+      .catch(function(error){msg.textContent=error.message||'The scan could not be completed. Please try again.'})
       .finally(function(){turnstileToken='';setBusy(false);if(window.turnstile&&window.kcalLensWidget)window.turnstile.reset(window.kcalLensWidget)});
   };
   reader.readAsDataURL(blob);
 }
-function renderRes(note){
+function renderRes(note,photo){
   res.textContent='';
-  if(!last.length){msg.textContent=note||'No food detected. Try again.';return}
-  var complete=last.every(function(i){return i.kcal!==null}),sum=last.reduce(function(a,i){return a+(i.kcal||0)},0);
-  if(complete){logItems=logItems.concat(last);save();draw()}
-  msg.textContent=(complete?'Added to today’s intake · USDA-based estimate: '+sum+' kcal':'Some foods had no USDA match; totals are incomplete.')+(note?' · '+note:'');
-  last.forEach(function(i){
-    var d=document.createElement('div');d.className='it';
-    var b=document.createElement('b');b.textContent=i.name;
-    var s=document.createElement('span');s.textContent=i.portion+(i.kcal===null?' · No USDA nutrition match':' · P '+i.p+'g · C '+i.c+'g · F '+i.f+'g');
-    var k=document.createElement('div');k.className='k';k.textContent=i.kcal===null?'—':i.kcal;
-    d.appendChild(b);d.appendChild(k);d.appendChild(s);res.appendChild(d);
-  });
-  if(!complete){
-    var warning=document.createElement('p');warning.className='privacy';warning.textContent='Try a clearer photo or a simpler dish so every food can be matched before logging.';res.appendChild(warning);
-    var add=document.createElement('button');add.className='btn';add.textContent='Add to today’s log';add.disabled=true;
-    var row=document.createElement('div');row.className='row';row.appendChild(add);res.appendChild(row);
+  if(!last.length){msg.textContent=note||'No food detected. Try again.';return Promise.resolve()}
+  var complete=last.every(function(item){return item.kcal!==null}),sum=totals(last);
+  if(complete){
+    var now=new Date(),meal={id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'meal-'+Date.now()+'-'+Math.random().toString(36).slice(2)),date:dateKey(now),sortAt:now.toISOString(),time:localTime(now),name:last.map(function(item){return item.name}).join(', '),foods:last,kcal:sum.kcal,p:sum.p,c:sum.c,f:sum.f,photo:photo};
+    return writeMeal(meal).then(function(){logItems.push(meal);logItems.sort(function(a,b){return a.sortAt.localeCompare(b.sortAt)});draw();msg.textContent='Meal saved to today’s intake · '+sum.kcal+' kcal'+(note?' · '+note:'');refreshFinishStatus()}).catch(function(error){msg.textContent='Scan succeeded, but this meal could not be saved to local history: '+error.message});
   }
-  res.className='res on';
+  msg.textContent='Some foods had no USDA match; totals are incomplete.'+(note?' · '+note:'');
+  last.forEach(function(item){
+    var row=document.createElement('div');row.className='it';
+    var name=document.createElement('b');name.textContent=item.name;
+    var macros=document.createElement('span');macros.textContent=item.portion+(item.kcal===null?' · No USDA nutrition match':' · P '+item.p+'g · C '+item.c+'g · F '+item.f+'g');
+    var kcal=document.createElement('div');kcal.className='k';kcal.textContent=item.kcal===null?'—':item.kcal;
+    row.appendChild(name);row.appendChild(kcal);row.appendChild(macros);res.appendChild(row);
+  });
+  var warning=document.createElement('p');warning.className='privacy';warning.textContent='Try a clearer photo or a simpler dish so every food can be matched before it is added to your log.';res.appendChild(warning);res.className='res on';
+  return Promise.resolve();
 }
-function save(){try{localStorage.setItem('kl-log',JSON.stringify(logItems));localStorage.setItem('kl-goal',goal)}catch(e){}}
-function draw(){
-  var t=0,p=0,c=0,f=0;logItems.forEach(function(i){t+=i.kcal;p+=i.p;c+=i.c;f+=i.f});
-  $('tot').textContent=t;
-  var r=goal-t;$('left').textContent=r>=0?r+' kcal left':(-r)+' kcal over';
-  $('arc').style.strokeDashoffset=590.6*(1-Math.min(1,t/goal));
-  $('mac').innerHTML='';
-  [['Protein',p],['Carbs',c],['Fat',f]].forEach(function(m){var s=document.createElement('div');s.textContent=m[1]+'g ';var sp=document.createElement('span');sp.textContent=m[0];s.appendChild(sp);$('mac').appendChild(s)});
-  var L=$('list');L.textContent='';
-  if(!logItems.length){var e=document.createElement('div');e.className='empty';e.textContent='Nothing logged yet. Scan a meal above to start.';L.appendChild(e);return}
-  logItems.forEach(function(i,n){
-    var d=document.createElement('div');d.className='entry';
-    var a=document.createElement('div');a.textContent=i.name+' · '+i.kcal+' kcal';
-    var x=document.createElement('button');x.textContent='Remove';x.onclick=function(){logItems.splice(n,1);save();draw()};
-    d.appendChild(a);d.appendChild(x);L.appendChild(d);
+function releaseUrls(key){photoUrls[key].forEach(function(url){URL.revokeObjectURL(url)});photoUrls[key]=[]}
+function renderTimeline(target,meals,key,removable){
+  releaseUrls(key);target.textContent='';
+  if(!meals.length){var empty=document.createElement('div');empty.className='empty';empty.textContent='No meals saved for this date yet.';target.appendChild(empty);return}
+  meals.slice().sort(function(a,b){return a.sortAt.localeCompare(b.sortAt)}).forEach(function(meal){
+    var card=document.createElement('article');card.className='meal-card';
+    if(meal.photo){var image=document.createElement('img');image.className='meal-photo';image.alt='Photo of '+meal.name;image.src=URL.createObjectURL(meal.photo);photoUrls[key].push(image.src);card.appendChild(image)}
+    else{var placeholder=document.createElement('div');placeholder.className='meal-photo';placeholder.setAttribute('aria-label','No photo available for this older meal');card.appendChild(placeholder)}
+    var details=document.createElement('div'),time=document.createElement('div'),name=document.createElement('div'),meta=document.createElement('div');
+    time.className='meal-time';time.textContent=meal.time||'Time not recorded';name.className='meal-name';name.textContent=meal.name;meta.className='meal-meta';meta.textContent='P '+meal.p+'g · C '+meal.c+'g · F '+meal.f+'g';details.appendChild(time);details.appendChild(name);details.appendChild(meta);card.appendChild(details);
+    var calories=document.createElement('div');calories.className='meal-kcal';calories.textContent=meal.kcal+' kcal';card.appendChild(calories);
+    if(removable){var remove=document.createElement('button');remove.type='button';remove.className='meal-remove';remove.textContent='Remove meal';remove.onclick=function(){removeMeal(meal.id)};card.appendChild(remove)}
+    target.appendChild(card);
   });
 }
-$('goal').onchange=function(){goal=Math.max(800,+this.value||2000);this.value=goal;save();draw()};
-draw();
+function draw(){
+  var sum=totals(logItems);$('tot').textContent=Math.round(sum.kcal);
+  var remaining=goal-sum.kcal;$('left').textContent=remaining>=0?Math.round(remaining)+' kcal left':Math.round(-remaining)+' kcal over';
+  $('arc').style.strokeDashoffset=590.6*(1-Math.min(1,sum.kcal/goal));
+  $('mac').textContent='';
+  [['Protein',sum.p],['Carbs',sum.c],['Fat',sum.f]].forEach(function(macro){var node=document.createElement('div');node.textContent=Math.round(macro[1])+'g ';var label=document.createElement('span');label.textContent=macro[0];node.appendChild(label);$('mac').appendChild(node)});
+  renderTimeline($('list'),logItems,'today',true);
+}
+function refreshFinishStatus(){
+  getDay(dateKey()).then(function(day){
+    $('finishStatus').textContent=day?'Finished at '+new Date(day.finishedAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'. You can update this summary.':'';
+  }).catch(function(error){$('finishStatus').textContent='Could not read day status: '+error.message});
+}
+function removeMeal(id){
+  var meal=logItems.find(function(item){return item.id===id});if(!meal)return;
+  transaction(['meals','days'],'readwrite',function(tx){tx.objectStore('meals').delete(id)}).then(function(){
+    logItems=logItems.filter(function(item){return item.id!==id});draw();
+    return getDay(meal.date).then(function(day){
+      if(!day)return;
+      var remaining=logItems.filter(function(item){return item.date===meal.date}),sum=totals(remaining);
+      day.mealIds=remaining.map(function(item){return item.id});day.total=sum;
+      return transaction('days','readwrite',function(tx){tx.objectStore('days').put(day)});
+    });
+  }).then(function(){refreshFinishStatus();if(!$('historyPage').hidden)loadHistory($('historyDate').value)}).catch(function(error){msg.textContent='Could not remove meal from local history: '+error.message});
+}
+function finishDay(){
+  if(!logItems.length){$('finishStatus').textContent='Scan at least one meal before finishing the day.';return}
+  var sum=totals(logItems),snapshot={date:dateKey(),mealIds:logItems.map(function(meal){return meal.id}),total:sum,finishedAt:new Date().toISOString()};
+  transaction('days','readwrite',function(tx){tx.objectStore('days').put(snapshot)}).then(function(){
+    $('finishStatus').textContent='Day saved · '+Math.round(sum.kcal)+' kcal · P '+Math.round(sum.p)+'g · C '+Math.round(sum.c)+'g · F '+Math.round(sum.f)+'g';
+  }).catch(function(error){$('finishStatus').textContent='Could not save your day: '+error.message});
+}
+function loadHistory(date){
+  if(!date)return;
+  Promise.all([getMeals(),getDay(date)]).then(function(results){
+    var meals=results[0].filter(function(meal){return meal.date===date}),day=results[1],sum=totals(meals);
+    $('historySummary').hidden=false;$('historyCalories').textContent=Math.round(sum.kcal)+' kcal';
+    $('historyStatus').textContent=day?'Day finished':'Daily total';
+    $('historyMacros').textContent='P '+Math.round(sum.p)+'g · C '+Math.round(sum.c)+'g · F '+Math.round(sum.f)+'g';
+    renderTimeline($('historyMeals'),meals,'history',false);
+  }).catch(function(error){$('historyMeals').textContent='Could not load saved history: '+error.message});
+}
+function showPage(history){
+  $('todayPage').hidden=history;$('historyPage').hidden=!history;
+  $('todayNav').setAttribute('aria-current',history?'false':'page');$('historyNav').setAttribute('aria-current',history?'page':'false');
+  if(history)loadHistory($('historyDate').value||dateKey());
+}
+$('todayNav').onclick=function(){showPage(false)};
+$('historyNav').onclick=function(){showPage(true)};
+$('historyDate').value=dateKey();$('historyDate').onchange=function(){loadHistory(this.value)};
+$('finishDay').onclick=finishDay;
+$('goal').onchange=function(){goal=Math.min(6000,Math.max(800,+this.value||2000));this.value=goal;try{localStorage.setItem('kl-goal',goal)}catch(error){msg.textContent='Could not save your calorie goal in this browser.'}draw()};
+dbReady.then(function(){
+  return getMeals().then(function(meals){logItems=meals.filter(function(meal){return meal.date===dateKey()});logItems.sort(function(a,b){return a.sortAt.localeCompare(b.sortAt)});draw();refreshFinishStatus();loadHistory(dateKey())});
+}).catch(function(error){msg.textContent='Local meal history is unavailable: '+error.message;$('finishStatus').textContent='Local photo storage could not be opened.'});
 })();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kcalLensTurnstileReady&render=explicit" async defer></script>
